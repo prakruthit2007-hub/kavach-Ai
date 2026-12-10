@@ -212,20 +212,57 @@ document.getElementById("verifyBtn").onclick = async () => {
       }
     };
 
-    document.getElementById("audioBtn").onclick = () => {
-      if (!latestSpoken || !window.speechSynthesis) return;
-      if (window.speechSynthesis.speaking) { window.speechSynthesis.cancel(); return; }
+       let fallbackAudio = null;
+    if (window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    document.getElementById("audioBtn").onclick = async () => {
+      if (!latestSpoken) return;
+      if (window.speechSynthesis && window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        return;
+      }
+      if (fallbackAudio && !fallbackAudio.paused) {
+        fallbackAudio.pause();
+        fallbackAudio.currentTime = 0;
+        return;
+      }
+
+      const selectedLang = document.getElementById("languageSelect").value;
       const langMap = { English: "en-IN", Kannada: "kn-IN", Hindi: "hi-IN", Tamil: "ta-IN" };
-      const code = langMap[document.getElementById("languageSelect").value] || "en-IN";
-      const u = new SpeechSynthesisUtterance(latestSpoken);
-      u.lang = code;
-      u.rate = 0.95;
-      const voices = window.speechSynthesis.getVoices();
-      const match = voices.find(v => v.lang.toLowerCase() === code.toLowerCase()) || voices.find(v => v.lang.toLowerCase().startsWith(code.slice(0, 2)));
-      if (match) u.voice = match;
-      document.getElementById("voiceStatus").innerText = match ? "Playing: " + match.name : "Playing: " + code;
-      window.speechSynthesis.speak(u);
+      const code = langMap[selectedLang] || "en-IN";
+      const statusEl = document.getElementById("voiceStatus");
+
+      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+      const match = voices.find(v => v.lang.toLowerCase() === code.toLowerCase()) ||
+                    voices.find(v => v.lang.toLowerCase().startsWith(code.slice(0, 2)));
+
+      if (match) {
+        const u = new SpeechSynthesisUtterance(latestSpoken);
+        u.lang = code;
+        u.rate = 0.95;
+        u.voice = match;
+        statusEl.innerText = "Playing: " + match.name;
+        window.speechSynthesis.speak(u);
+      } else {
+        statusEl.innerText = "Loading " + selectedLang + " voice...";
+        try {
+          const res = await fetch("/speak", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: latestSpoken, language: selectedLang })
+          });
+          const blob = await res.blob();
+          fallbackAudio = new Audio(URL.createObjectURL(blob));
+          statusEl.innerText = "Playing: " + selectedLang + " Voice";
+          fallbackAudio.play();
+        } catch (err) {
+          statusEl.innerText = "Voice playback unavailable.";
+        }
+      }
     };
+
   </script>
 </body>
 </html>

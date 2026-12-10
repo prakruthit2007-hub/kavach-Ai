@@ -9,7 +9,8 @@ from PIL import Image
 from dotenv import load_dotenv
 from fastapi import FastAPI, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, StreamingResponse
+from gtts import gTTS
 from pydantic import BaseModel
 from google import genai
 from google.genai import types
@@ -187,3 +188,17 @@ async def analyze_image(file: UploadFile = File(...), language: str = Form("Engl
 
     fb = REGIONAL_FALLBACKS.get(language, REGIONAL_FALLBACKS["English"])
     return {"risk_level": "Safe", "reasons": fb["safe_reasons"], "spoken_summary": fb["safe_summary"]}
+class TTSRequest(BaseModel):
+    text: str
+    language: str
+
+@app.post("/speak")
+def speak_text(req: TTSRequest):
+    lang_codes = {"English": "en", "Kannada": "kn", "Hindi": "hi", "Tamil": "ta"}
+    tld_map = {"English": "co.in"}
+    code = lang_codes.get(req.language, "en")
+    tts = gTTS(text=req.text, lang=code, tld=tld_map.get(req.language, "com"), slow=False)
+    buf = io.BytesIO()
+    tts.write_to_fp(buf)
+    buf.seek(0)
+    return StreamingResponse(buf, media_type="audio/mpeg")

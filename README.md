@@ -3,7 +3,7 @@
 **Kavach AI** protects everyday users and senior citizens across India from digital payment traps, fake KYC warnings, electricity disconnection threats, money-doubling scams, and deceptive UPI collect requests—in **English, Kannada, Hindi, and Tamil** with native **Text-to-Speech voice alerts**.
 
 ## 🌐 Live Prototype & Demo
-* **Live Web App (Render):** `<your-render-url>` *(Note: Hosted on Render free tier; allow ~45 seconds for initial wake-up)*
+* **Live Web App (Render):** `https://kavach-ai-hekt.onrender.com` *(Note: Hosted on Render free tier; allow ~45 seconds for initial wake-up)*
 * **2-Minute Demo Video:** `<your-demo-video-url>`
 
 ## ⚙️ Hybrid 3-Layer Architecture
