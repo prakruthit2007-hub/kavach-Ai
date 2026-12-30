@@ -1,268 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kavach AI — Scam Detector</title>
-  <style>
-    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
-    body { background: #020617; color: #fff; min-height: 100vh; margin: 0; display: flex; justify-content: center; padding: 16px; }
-    .container { width: 100%; max-width: 440px; }
-    header { text-align: center; margin-bottom: 20px; }
-    header h1 { margin: 8px 0 4px; font-size: 26px; font-weight: 800; }
-    header h1 span { color: #ef4444; }
-    header p { margin: 0; font-size: 13px; color: #94a3b8; }
-    .card { background: #0f172a; border: 1px solid #1e293b; border-radius: 16px; padding: 16px; margin-bottom: 16px; }
-    .label-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    label { font-size: 13px; font-weight: 600; color: #cbd5e1; margin: 0; }
-    .clear-btn { background: none; border: none; color: #94a3b8; font-size: 12px; cursor: pointer; text-decoration: underline; padding: 0; }
-    textarea, select { width: 100%; background: #020617; border: 1px solid #334155; border-radius: 12px; padding: 12px; color: #fff; font-size: 14px; }
-    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 12px 0; }
-    .chip { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; border-radius: 999px; padding: 6px 12px; font-size: 12px; cursor: pointer; }
-    .upload-box { border: 1.5px dashed #334155; background: #020617; border-radius: 12px; padding: 12px; text-align: center; margin: 12px 0; cursor: pointer; }
-    .upload-label { font-size: 13px; color: #cbd5e1; font-weight: 600; display: block; }
-    .upload-sub { font-size: 11px; color: #64748b; display: block; margin-top: 2px; }
-    #previewImg { max-width: 100%; max-height: 160px; border-radius: 8px; margin: 10px auto 0; display: none; }
-    .btn-primary { width: 100%; background: #dc2626; color: #fff; border: none; border-radius: 12px; padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 14px; }
-    .btn-primary:disabled { opacity: 0.6; }
-    .result-card { display: none; border-radius: 16px; padding: 16px; border: 1px solid; }
-    .result-high { display: block; background: rgba(127, 29, 29, 0.5); border-color: #dc2626; }
-    .result-med { display: block; background: rgba(120, 53, 15, 0.5); border-color: #f59e0b; }
-    .result-safe { display: block; background: rgba(6, 78, 59, 0.5); border-color: #10b981; }
-    .badge { font-size: 17px; font-weight: 800; margin-bottom: 12px; display: block; }
-    .reasons-box { background: rgba(0, 0, 0, 0.35); border-radius: 12px; padding: 12px; margin-bottom: 12px; }
-    ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; }
-    .spoken-preview { font-size: 13px; color: #e2e8f0; background: rgba(255, 255, 255, 0.06); border-radius: 10px; padding: 10px; margin-bottom: 10px; }
-    .btn-audio { width: 100%; background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 12px; padding: 12px; font-size: 14px; font-weight: 700; cursor: pointer; }
-    .voice-status { font-size: 11px; color: #cbd5e1; text-align: center; margin-top: 6px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavach AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#190b28;--indigo:#4b1d8f;--gold:#ffc21c;--pink:#ff3d7f;--mint:#35e0b5;--paper:#fff6e6;--card:#fff;--red:#d90f3f;--amber:#b45f00;--green:#00795c}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 Mukta,system-ui,sans-serif;color:var(--ink);background:var(--paper) radial-gradient(#190b2822 1.5px,transparent 1.5px);background-size:22px 22px;min-height:100vh}
+h1,h2,h3{font-family:'Baloo 2',system-ui,sans-serif;margin:0 0 8px;line-height:1.05}
+#auth{min-height:100vh;display:grid;grid-template-columns:1.4fr 1fr}
+.brand{background:var(--indigo);color:#fff;padding:32px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:center;border-right:6px solid var(--ink);overflow:hidden}
+.pitch{max-width:340px}.pitch h1{font-size:clamp(52px,6vw,84px);color:var(--gold);text-shadow:5px 5px 0 var(--pink)}.pitch h3{font-size:30px}
+.phone{position:relative;width:270px;height:500px;background:#fdfbff;border:11px solid var(--ink);border-radius:40px;box-shadow:16px 16px 0 var(--pink);padding:52px 12px;color:var(--ink);transform:rotate(4deg)}
+.phone:before{content:"";position:absolute;top:10px;left:80px;width:90px;height:20px;border-radius:20px;background:var(--ink)}
+.sms{background:#ece7f6;border-radius:16px 16px 16px 4px;padding:12px;margin-bottom:14px;font-size:14px}
+.stamp{position:absolute;left:28px;bottom:70px;font:800 54px 'Baloo 2',sans-serif;color:var(--red);border:7px double var(--red);border-radius:12px;padding:0 20px;background:#fffc;transform:rotate(-14deg)}
+.box{align-self:center;margin:24px;padding:32px;background:#fff;border:4px solid var(--ink);border-radius:24px;box-shadow:12px 12px 0 var(--gold)}
+input,textarea,select{width:100%;padding:13px;margin:6px 0 14px;border:3px solid var(--ink);border-radius:14px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus,select:focus{outline:none;box-shadow:5px 5px 0 var(--mint)}
+button{font:800 16px 'Baloo 2',sans-serif;padding:10px 20px;border:3px solid var(--ink);border-radius:40px;background:var(--gold);color:var(--ink);cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:.12s}
+button:hover:not(:disabled){transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}button:active{transform:translate(4px,4px);box-shadow:none}
+button:focus-visible{outline:4px solid var(--mint)}
+#authBtn,#go{width:100%;font-size:21px;background:var(--pink);color:#fff;margin-bottom:12px}
+button.alt{background:#fff}
+header{background:var(--ink);color:#fff;padding:12px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:6px solid var(--pink)}
+header h2{margin:0 auto 0 0;color:var(--gold);font-size:30px}
+nav{display:flex;flex-wrap:wrap;gap:10px}nav button{background:#fff;box-shadow:none}nav button.on{background:var(--gold);box-shadow:4px 4px 0 var(--pink)}
+main{max-width:760px;margin:32px auto;padding:0 16px}
+.card{background:#fff;border:4px solid var(--ink);border-radius:24px;padding:26px;margin-bottom:28px;box-shadow:10px 10px 0 var(--indigo)}
+.card>h2{font-size:32px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 14px}.chips button:nth-child(odd){background:var(--mint)}
+input[type=file]{border-style:dashed;background:#f3eeff;padding:22px}
+.result{background:var(--c);color:#fff;box-shadow:10px 10px 0 var(--ink)}.result h2{font-size:52px;text-transform:uppercase}
+#reasons{list-style:none;padding:0}#reasons li,#list p,#tips li{background:#fff;color:var(--ink);border:3px solid var(--ink);border-radius:14px;padding:11px 14px;margin:10px 0;list-style:none}
+#tips ul{padding:0}#tips li:nth-child(odd){background:#fff0c2}
+img{max-width:100%;max-height:220px;display:block;margin-bottom:12px}.msg{color:var(--red);font-weight:600;min-height:24px}
+@media(max-width:900px){#auth{grid-template-columns:1fr}.brand{border-right:0}.box{order:-1}}
+@media(prefers-reduced-motion:no-preference){
+@keyframes in{from{opacity:0;transform:translateY(40px) scale(.95)}}
+@keyframes sms{0%,8%{opacity:0;transform:translateY(30px)}16%,90%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes stamp{0%,48%{opacity:0;transform:scale(3) rotate(10deg)}56%,90%{opacity:1;transform:scale(1) rotate(-14deg)}100%{opacity:0}}
+@keyframes bob{50%{transform:rotate(-2deg) translateY(-14px)}}
+@keyframes sweep{to{background-position:-200% 0}}
+.phone{animation:bob 5s ease-in-out infinite}.sms{animation:sms 7s infinite both}.sms:nth-child(2){animation-delay:.8s}.stamp{animation:stamp 7s infinite both}
+.box,.card,#list p,#tips li,.pitch{animation:in .6s both}
+#go:disabled{background:linear-gradient(90deg,var(--indigo),var(--pink),var(--indigo));background-size:200% 100%;animation:sweep 1s linear infinite}
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <h1>Kavach <span>AI</span></h1>
-      <p>Vernacular UPI, SMS & Screenshot Scam Detector</p>
-    </header>
-    <div class="card">
-      <div class="label-row">
-        <label for="messageInput">Paste Message or Link</label>
-        <button type="button" class="clear-btn" id="clearBtn">Clear All</button>
-      </div>
-      <textarea id="messageInput" rows="3" placeholder="Paste suspicious SMS, WhatsApp forward, or payment link..."></textarea>
-      <div class="chips">
-        <button type="button" class="chip" id="c1">⚡ Electricity Scam</button>
-        <button type="button" class="chip" id="c2">🗣️ Kanglish KYC</button>
-        <button type="button" class="chip" id="c3">💸 Fake UPI Prize</button>
-        <button type="button" class="chip" id="c4">✅ Safe Bank SMS</button>
-      </div>
-      <div class="upload-box" id="uploadBox">
-        <input type="file" id="imageInput" accept="image/*" style="display: none;" />
-        <span class="upload-label">📸 Or Upload Scam Screenshot / QR</span>
-        <span class="upload-sub" id="fileNameLabel">Tap to select WhatsApp, SMS, or UPI payment screenshot</span>
-        <img id="previewImg" alt="Screenshot preview" />
-      </div>
-      <div class="label-row" style="margin-top: 10px;">
-        <label for="languageSelect">Preferred Language</label>
-      </div>
-      <select id="languageSelect">
-        <option value="English">English (India)</option>
-        <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
-        <option value="Hindi">हिंदी (Hindi)</option>
-        <option value="Tamil">தமிழ் (Tamil)</option>
-      </select>
-      <button type="button" class="btn-primary" id="verifyBtn">Verify Now</button>
-    </div>
-    <div id="resultCard" class="result-card">
-      <span id="riskBadge" class="badge"></span>
-      <div class="reasons-box">
-        <strong style="font-size: 11px; text-transform: uppercase; color: #cbd5e1;">Analysis Details:</strong>
-        <ul id="reasonsList"></ul>
-      </div>
-      <div id="spokenPreview" class="spoken-preview"></div>
-      <button type="button" class="btn-audio" id="audioBtn">🔊 Listen Aloud (Voice Alert)</button>
-      <p id="voiceStatus" class="voice-status"></p>
-    </div>
+
+<section id="auth">
+  <div class="brand">
+    <div class="pitch"><h1>Kavach AI</h1><h3>Stop. Check. Then pay.</h3><p>Scam checks for SMS, links and screenshots in English, Kannada, Hindi and Tamil.</p></div>
+    <div class="phone" aria-hidden="true"><div class="sms">Your account will be blocked today! Update KYC now.</div><div class="sms">You won ₹50,000. Pay ₹500 to claim.</div><div class="stamp">SCAM</div></div>
   </div>
-  <script>
-    let latestSpoken = "";
-    const box = document.getElementById("messageInput");
-    const imageInput = document.getElementById("imageInput");
-    const previewImg = document.getElementById("previewImg");
-    const fileNameLabel = document.getElementById("fileNameLabel");
+  <div class="box">
+    <h2 id="authTitle">Log in</h2>
+    <label>Username<input id="user" autocomplete="username"></label>
+    <label>Password<input id="pass" type="password" autocomplete="current-password"></label>
+    <div class="msg" id="authMsg" role="alert"></div>
+    <button id="authBtn">Log in</button>
+    <button class="alt" id="swap">New here? Create an account</button>
+  </div>
+</section>
 
-    document.getElementById("uploadBox").onclick = () => imageInput.click();
-    imageInput.onchange = () => {
-      const file = imageInput.files[0];
-      if (!file) return;
-      box.value = "";
-      fileNameLabel.innerText = "Selected: " + file.name;
-      previewImg.src = URL.createObjectURL(file);
-      previewImg.style.display = "block";
-    };
+<div id="app" hidden>
+  <header><h2>Kavach AI</h2>
+    <nav><button data-v="scan">Scan</button><button data-v="history">History</button><button data-v="tips">Safety tips</button><button data-v="profile">Profile</button></nav>
+  </header>
+  <main>
+    <section id="scan">
+      <div class="card">
+        <h2>Check a message or screenshot</h2>
+        <div class="chips" id="chips"></div>
+        <textarea id="text" rows="4" placeholder="Paste the SMS, WhatsApp forward or link"></textarea>
+        <label>Or upload a screenshot<input type="file" id="file" accept="image/png,image/jpeg,image/webp"></label>
+        <img id="preview" alt="Selected screenshot" hidden>
+        <label>Language<select id="lang"><option>English</option><option value="Kannada">ಕನ್ನಡ</option><option value="Hindi">हिन्दी</option><option value="Tamil">தமிழ்</option></select></label>
+        <button id="go">Verify now</button> <button class="alt" id="clear">Clear</button>
+        <div class="msg" id="scanMsg" role="alert"></div>
+      </div>
+      <div class="card result" id="result" hidden><h2 id="level"></h2><ul id="reasons"></ul><p id="summary"></p><button id="speak">Listen</button></div>
+    </section>
+    <section id="history" class="card" hidden><h2>Your recent checks</h2><div id="list"></div><button class="alt" id="wipe">Clear history</button></section>
+    <section id="tips" class="card" hidden><h2>Safety tips</h2><ul>
+      <li>Never share an OTP or UPI PIN with anyone.</li>
+      <li>You don't need a UPI PIN to receive money.</li>
+      <li>Open your bank's app yourself instead of tapping a link.</li>
+      <li>Report online fraud at cybercrime.gov.in or call 1930.</li></ul></section>
+    <section id="profile" class="card" hidden><h2>Profile</h2><p id="who"></p><p>This demo account and its history are saved only in this browser.</p><button id="out">Log out</button></section>
+  </main>
+</div>
 
-    function setSample(txt) {
-      imageInput.value = "";
-      previewImg.style.display = "none";
-      fileNameLabel.innerText = "Tap to select WhatsApp, SMS, or UPI payment screenshot";
-      box.value = txt;
-    }
+<script>
+const $ = id => document.getElementById(id);
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+let signup = false, me = null, summary = '';
 
-    document.getElementById("clearBtn").onclick = () => {
-      setSample("");
-      document.getElementById("resultCard").className = "result-card";
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
-    };
-
-    document.getElementById("c1").onclick = () => setSample("Dear Customer, your BESCOM electricity bill is pending. Pay now to avoid disconnection tonight. Click: http://bit.ly");
-    document.getElementById("c2").onclick = () => setSample("Nimma SBI account KYC expire agide! Urgent update madi illandre account block agutte: http://tinyurl.com");
-    document.getElementById("c3").onclick = () => setSample("Congratulations! You won Rs. 15,000 cashback. Approve UPI collect request on claimprize@okicici to receive money.");
-    document.getElementById("c4").onclick = () => setSample("Rs.500.00 credited to A/c XX1234 via UPI Ref 6328192012. Thank you for banking with SBI.");
-
-    function compressImage(file, maxWidth = 700) {
-  return new Promise((resolve) => {
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, maxWidth / img.width);
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.round(img.width * scale);
-      canvas.height = Math.round(img.height * scale);
-      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-      canvas.toBlob((blob) => resolve(blob || file), "image/jpeg", 0.8);
-    };
-    img.onerror = () => resolve(file);
-    img.src = URL.createObjectURL(file);
-  });
+async function hash(s) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 }
-document.getElementById("verifyBtn").onclick = async () => {
-      const message = box.value.trim();
-      const imageFile = imageInput.files[0];
-      const language = document.getElementById("languageSelect").value;
-      if (!message && !imageFile) return alert("Please paste a message, tap a sample, or upload a screenshot first.");
-      if (window.speechSynthesis) window.speechSynthesis.cancel();
 
-      const btn = document.getElementById("verifyBtn");
-      btn.innerText = imageFile ? "Scanning Screenshot..." : "Scanning Message...";
-      btn.disabled = true;
+$('swap').onclick = () => {
+  signup = !signup;
+  $('authTitle').textContent = $('authBtn').textContent = signup ? 'Create account' : 'Log in';
+  $('swap').textContent = signup ? 'Have an account? Log in' : 'New here? Create an account';
+  $('authMsg').textContent = '';
+};
 
-      try {
-        let res;
-        if (imageFile) {
-          const smallBlob = await compressImage(imageFile);
-          const fd = new FormData();
-          fd.append("file", smallBlob, "screenshot.jpg");
-          fd.append("language", language);
-          res = await fetch("/analyze-image", { method: "POST", body: fd });
-        } else {
-          res = await fetch("/analyze", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ message, language })
-          });
-        }
+$('authBtn').onclick = async () => {
+  const u = $('user').value.trim().toLowerCase(), p = $('pass').value;
+  if (!u || p.length < 6) return $('authMsg').textContent = 'Enter a username and a password of 6 or more characters.';
+  const users = load('users', {}), h = await hash(u + ':' + p);
+  if (signup) {
+    if (users[u]) return $('authMsg').textContent = 'That username is taken.';
+    users[u] = h; save('users', users);
+  } else if (users[u] !== h) return $('authMsg').textContent = 'Wrong username or password.';
+  me = u; $('pass').value = ''; $('authMsg').textContent = '';
+  $('auth').hidden = true; $('app').hidden = false; $('who').textContent = 'Logged in as ' + u;
+  show('scan');
+};
+$('pass').onkeydown = e => { if (e.key === 'Enter') $('authBtn').click(); };
+$('out').onclick = () => location.reload();
 
-        let data = res.ok ? await res.json() : { use_ocr: Boolean(imageFile) };
+function show(v) {
+  ['scan', 'history', 'tips', 'profile'].forEach(id => $(id).hidden = id !== v);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'history') drawHistory();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 
-        if (imageFile && data.use_ocr) {
-          btn.innerText = "Reading Screenshot Text...";
-          let extractedText = "";
-          try {
-            if (typeof Tesseract === "undefined") {
-              await new Promise((resolve, reject) => {
-                const s = document.createElement("script");
-                s.src = "https://jsdelivr.net";
-                s.onload = resolve;
-                s.onerror = reject;
-                document.head.appendChild(s);
-              });
-            }
-            const ocrResult = await Tesseract.recognize(imageFile, "eng");
-            extractedText = (ocrResult.data.text || "").trim();
-          } catch (ocrErr) {
-            console.error(ocrErr);
-          }
+function drawHistory() {
+  const items = load('history:' + me, []);
+  $('list').replaceChildren(...(items.length ? items : [null]).map(i => {
+    const p = document.createElement('p');
+    p.textContent = i ? `${i.time}: ${i.level}. ${i.text}` : 'No checks yet. Run one from Scan.';
+    return p;
+  }));
+}
+$('wipe').onclick = () => { save('history:' + me, []); drawHistory(); };
 
-          if (extractedText) {
-            const fallbackRes = await fetch("/analyze", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ message: extractedText, language })
-            });
-            data = await fallbackRes.json();
-          } else {
-            data = {
-              risk_level: "Suspicious",
-              reasons: ["Vision AI is temporarily busy. Please tap Verify Now again in a few seconds."],
-              spoken_summary: "The image scanner is temporarily busy. Please try again in a few seconds."
-            };
-          }
-        }
+Object.entries({
+  'Electricity scam': 'Your electricity will face disconnection tonight. Pay now at http://bill-pay.example.com',
+  'KYC scam': 'Your account blocked. Update KYC at http://sbi-kyc.example.com and share OTP.',
+  'Prize scam': 'You won a lottery! Claim prize by sending Rs 500.',
+  'Official link': 'https://www.onlinesbi.sbi'
+}).forEach(([name, sample]) => {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = () => { reset(); $('text').value = sample; };
+  $('chips').append(b);
+});
 
-        const card = document.getElementById("resultCard");
-        const badge = document.getElementById("riskBadge");
-        card.className = "result-card " + (data.risk_level === "High Risk" ? "result-high" : data.risk_level === "Suspicious" ? "result-med" : "result-safe");
-        badge.innerText = data.risk_level === "High Risk" ? "⚠️ HIGH RISK — SCAM DETECTED" : data.risk_level === "Suspicious" ? "⚠️ SUSPICIOUS" : "✅ SAFE — NO THREAT FOUND";
-        document.getElementById("reasonsList").innerHTML = (data.reasons || ["Analysis complete."]).map(r => "<li>" + r + "</li>").join("");
-        latestSpoken = data.spoken_summary;
-        document.getElementById("spokenPreview").innerText = "Voice Summary: " + latestSpoken;
-      } catch (e) {
-        alert("Exact Error:" + e.message);
-      } finally {
-        btn.innerText = "Verify Now";
-        btn.disabled = false;
-      }
-    };
+function reset() {
+  $('text').value = $('file').value = $('scanMsg').textContent = '';
+  $('preview').hidden = $('result').hidden = true;
+}
+$('clear').onclick = reset;
 
-       let fallbackAudio = null;
-    if (window.speechSynthesis) {
-      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+$('file').onchange = () => {
+  const f = $('file').files[0];
+  $('preview').hidden = true; $('scanMsg').textContent = '';
+  if (!f) return;
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) {
+    $('file').value = '';
+    return $('scanMsg').textContent = 'Unsupported file. Upload a PNG, JPG or WebP image.';
+  }
+  $('preview').src = URL.createObjectURL(f); $('preview').hidden = false;
+};
+
+$('go').onclick = async () => {
+  const f = $('file').files[0], text = $('text').value.trim(), language = $('lang').value;
+  $('result').hidden = true; $('scanMsg').textContent = '';
+  if (!f && !text) return $('scanMsg').textContent = 'Paste a message or choose a screenshot first.';
+  $('go').disabled = true; $('go').textContent = 'Checking...';
+  try {
+    let res;
+    if (f) {
+      const body = new FormData(); body.append('file', f); body.append('language', language);
+      res = await fetch('/analyze-image', { method: 'POST', body });
+    } else {
+      res = await fetch('/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: text, language }) });
     }
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    $('level').textContent = d.risk_level;
+    $('result').style.setProperty('--c', d.risk_level === 'Safe' ? 'var(--green)' : d.risk_level === 'High Risk' ? 'var(--red)' : 'var(--amber)');
+    $('reasons').replaceChildren(...d.reasons.map(r => Object.assign(document.createElement('li'), { textContent: r })));
+    $('summary').textContent = summary = d.spoken_summary;
+    $('result').hidden = false;
+    const items = load('history:' + me, []);
+    items.unshift({ time: new Date().toLocaleString(), level: d.risk_level, text: f ? 'Screenshot' : text.slice(0, 60) });
+    save('history:' + me, items.slice(0, 20));
+  } catch {
+    $('scanMsg').textContent = 'Could not check this. Make sure you are online and try again.';
+  }
+  $('go').disabled = false; $('go').textContent = 'Verify now';
+};
 
-    document.getElementById("audioBtn").onclick = async () => {
-      if (!latestSpoken) return;
-      if (window.speechSynthesis && window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        return;
-      }
-      if (fallbackAudio && !fallbackAudio.paused) {
-        fallbackAudio.pause();
-        fallbackAudio.currentTime = 0;
-        return;
-      }
-
-      const selectedLang = document.getElementById("languageSelect").value;
-      const langMap = { English: "en-IN", Kannada: "kn-IN", Hindi: "hi-IN", Tamil: "ta-IN" };
-      const code = langMap[selectedLang] || "en-IN";
-      const statusEl = document.getElementById("voiceStatus");
-
-      const voices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-      const match = voices.find(v => v.lang.toLowerCase() === code.toLowerCase()) ||
-                    voices.find(v => v.lang.toLowerCase().startsWith(code.slice(0, 2)));
-
-      if (match) {
-        const u = new SpeechSynthesisUtterance(latestSpoken);
-        u.lang = code;
-        u.rate = 0.95;
-        u.voice = match;
-        statusEl.innerText = "Playing: " + match.name;
-        window.speechSynthesis.speak(u);
-      } else {
-        statusEl.innerText = "Loading " + selectedLang + " voice...";
-        try {
-          const res = await fetch("/speak", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ text: latestSpoken, language: selectedLang })
-          });
-          const blob = await res.blob();
-          fallbackAudio = new Audio(URL.createObjectURL(blob));
-          statusEl.innerText = "Playing: " + selectedLang + " Voice";
-          fallbackAudio.play();
-        } catch (err) {
-          statusEl.innerText = "Voice playback unavailable.";
-        }
-      }
-    };
-
-  </script>
+$('speak').onclick = async () => {
+  try {
+    const res = await fetch('/speak', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: summary, language: $('lang').value }) });
+    if (!res.ok) throw new Error();
+    await new Audio(URL.createObjectURL(await res.blob())).play();
+  } catch { $('scanMsg').textContent = 'Voice alert is unavailable right now.'; }
+};
+</script>
 </body>
 </html>
