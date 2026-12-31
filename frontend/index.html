@@ -154,4 +154,853 @@ h1, h2, h3, h4 {
 
 .lang-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .lang-tags span {
-  background: rgba
+  background: rgba(255,255,255,0.14);
+  border: 2px solid rgba(255,255,255,0.35);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.phone-wrap { display: flex; justify-content: center; }
+.phone {
+  position: relative;
+  width: 265px;
+  height: 455px;
+  background: #fdfbff;
+  border: 10px solid var(--ink);
+  border-radius: 38px;
+  box-shadow: 14px 14px 0 var(--pink);
+  padding: 50px 14px 20px;
+  color: var(--ink);
+  transform: rotate(3deg);
+}
+.phone::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 84px;
+  height: 18px;
+  border-radius: 20px;
+  background: var(--ink);
+}
+.sms {
+  background: #ece7f6;
+  border: 2px solid var(--ink);
+  border-radius: 16px 16px 16px 4px;
+  padding: 12px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.stamp {
+  position: absolute;
+  left: 24px;
+  bottom: 56px;
+  font: 800 50px 'Baloo 2', sans-serif;
+  color: var(--red);
+  border: 6px double var(--red);
+  border-radius: 12px;
+  padding: 0 18px;
+  background: rgba(255,255,255,0.92);
+  transform: rotate(-13deg);
+}
+
+.features-strip {
+  max-width: 1080px;
+  width: 100%;
+  margin: -30px auto 44px;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  position: relative;
+  z-index: 3;
+}
+.feat-card {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+.feat-card .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+
+/* ============ AUTH MODAL ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 11, 40, 0.72);
+  backdrop-filter: blur(4px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 120;
+}
+.box {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px 28px;
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  box-shadow: 10px 10px 0 var(--gold);
+  position: relative;
+}
+.box-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.close-btn {
+  padding: 4px 12px;
+  font-size: 14px;
+  background: #fff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+.box .sub { color: #5c4b6e; margin: 0 0 18px; font-size: 15px; }
+
+/* ============ FORM CONTROLS ============ */
+label { font-weight: 700; font-size: 14.5px; display: block; }
+input, textarea, select {
+  width: 100%;
+  padding: 13px 14px;
+  margin: 6px 0 14px;
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  font: inherit;
+  background: #fff;
+  color: var(--ink);
+  transition: box-shadow 0.15s, transform 0.15s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  box-shadow: 5px 5px 0 var(--mint);
+  transform: translate(-1px, -1px);
+}
+textarea { resize: vertical; min-height: 110px; }
+
+button {
+  font: 800 16px 'Baloo 2', sans-serif;
+  padding: 10px 20px;
+  border: 3px solid var(--ink);
+  border-radius: 99px;
+  background: var(--gold);
+  color: var(--ink);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
+button:focus-visible { outline: 4px solid var(--mint); outline-offset: 2px; }
+button.alt { background: #fff; }
+button.danger { background: #ffe4ea; color: var(--red); }
+
+#authBtn, #go {
+  width: 100%;
+  font-size: 20px;
+  padding: 13px 20px;
+  background: var(--pink);
+  color: #fff;
+  margin-bottom: 12px;
+}
+.full-btn { width: 100%; }
+
+/* ============ APP SHELL ============ */
+header.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--ink);
+  color: #fff;
+  padding: 12px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 5px solid var(--pink);
+}
+
+nav { display: flex; gap: 10px; }
+nav button {
+  background: #2b1642;
+  color: #fff;
+  border-color: #4f2d73;
+  box-shadow: none;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+nav button:hover:not(:disabled) { background: #3f225f; transform: translateY(-2px); box-shadow: none; }
+nav button.on {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  box-shadow: 3px 3px 0 var(--pink);
+}
+
+main {
+  max-width: 1080px;
+  margin: 28px auto 60px;
+  padding: 0 20px;
+}
+
+.home-banner {
+  background: linear-gradient(120deg, var(--indigo), var(--indigo-dark));
+  color: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 32px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.home-banner h1 { font-size: clamp(34px, 5vw, 52px); color: var(--gold); text-shadow: 3px 3px 0 var(--pink); }
+.home-banner p { margin: 6px 0 0; opacity: 0.94; max-width: 540px; }
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+.quick-tile {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  width: 100%;
+  display: block;
+}
+.quick-tile .icon { font-size: 30px; display: block; margin-bottom: 8px; }
+.quick-tile h3 { font-size: 22px; margin-bottom: 4px; }
+.quick-tile p { margin: 0; color: #5c4b6e; font-weight: 500; }
+
+.scan-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.card > h2 { font-size: 28px; margin-bottom: 6px; }
+.card-sub { color: #5c4b6e; margin: 0 0 18px; font-size: 15px; }
+
+.chips-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #5c4b6e; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.chips button { font-size: 13.5px; padding: 6px 14px; box-shadow: 2px 2px 0 var(--ink); background: #fff3c7; }
+.chips button:nth-child(even) { background: #d4fbf1; }
+
+input[type=file] {
+  border-style: dashed;
+  border-color: var(--indigo);
+  background: #f5f0ff;
+  padding: 18px;
+  margin: 6px 0 14px;
+  cursor: pointer;
+}
+input[type=file]::file-selector-button {
+  font: 800 14px 'Baloo 2', sans-serif;
+  background: var(--indigo);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  padding: 6px 14px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.row-actions { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 6px; }
+.row-actions #go { margin-bottom: 0; }
+.row-actions #clear { padding: 13px 20px; }
+
+.result {
+  background: var(--c, var(--indigo));
+  color: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  position: sticky;
+  top: 90px;
+}
+.result-badge {
+  display: inline-block;
+  background: rgba(0,0,0,0.22);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font: 800 13px 'Baloo 2', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.result h2 { font-size: clamp(34px, 4vw, 48px); text-transform: uppercase; margin-bottom: 14px; }
+
+.result-placeholder {
+  background: #f6efff;
+  border: 4px dashed #9d7dc9;
+  box-shadow: none;
+  text-align: center;
+  padding: 44px 24px;
+  color: #4b3863;
+}
+.result-placeholder .big-icon { font-size: 52px; margin-bottom: 10px; }
+
+#reasons { list-style: none; padding: 0; margin: 0 0 16px; }
+#reasons li {
+  background: #fff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.18);
+}
+#summary {
+  background: rgba(255,255,255,0.16);
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 15.5px;
+  margin: 0 0 18px;
+}
+#speak { background: #fff; color: var(--ink); width: 100%; }
+
+.history-item {
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 4px 4px 0 var(--indigo);
+}
+.history-item .meta { font-size: 13px; color: #5c4b6e; }
+.history-item .txt { font-weight: 600; margin-top: 2px; word-break: break-word; }
+.risk-pill {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font: 800 12px 'Baloo 2', sans-serif;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  color: #fff;
+}
+.risk-safe { background: var(--green); }
+.risk-high { background: var(--red); }
+.risk-mid { background: var(--amber); }
+
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 12px; }
+.tip-box { background: #fff7db; border: 3px solid var(--ink); border-radius: 18px; padding: 18px; box-shadow: 4px 4px 0 var(--ink); }
+.tip-box:nth-child(even) { background: #e1fdf5; }
+.tip-box .icon { font-size: 28px; margin-bottom: 6px; display: block; }
+.tip-box h4 { font-size: 19px; margin-bottom: 4px; }
+.tip-box p { margin: 0; font-size: 14.5px; }
+
+.profile-card { max-width: 540px; margin: 0 auto; text-align: center; }
+.avatar {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 4px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font: 800 34px 'Baloo 2', sans-serif;
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+#preview { max-width: 100%; max-height: 220px; display: block; border-radius: 14px; border: 3px solid var(--ink); margin: 12px 0; }
+.msg { color: var(--red); font-weight: 700; min-height: 24px; margin-top: 8px; font-size: 14.5px; }
+
+@media (max-width: 920px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .phone { width: 225px; height: 395px; padding-top: 42px; }
+  .stamp { font-size: 38px; left: 16px; bottom: 44px; }
+  .scan-grid { grid-template-columns: 1fr; }
+  .result { position: static; }
+}
+
+@media (max-width: 640px) {
+  .landing-nav { padding: 12px 16px; }
+  .brand-home-btn { font-size: 22px; }
+  .landing-actions button { padding: 8px 13px; font-size: 14px; }
+  header.app-header { padding: 12px 16px; }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    border-top: 4px solid var(--pink);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    gap: 6px;
+    z-index: 100;
+  }
+  nav button { flex: 1; flex-direction: column; gap: 2px; padding: 8px 6px; font-size: 12px; border-radius: 14px; }
+  main { margin: 18px auto 96px; padding: 0 14px; }
+  .card { padding: 20px 16px; border-radius: 22px; box-shadow: 6px 6px 0 var(--indigo); }
+  .row-actions { grid-template-columns: 1fr; }
+  .history-item { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sms { 0%, 8% { opacity: 0; transform: translateY(24px); } 16%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes stamp { 0%, 48% { opacity: 0; transform: scale(2.6) rotate(10deg); } 56%, 90% { opacity: 1; transform: scale(1) rotate(-13deg); } 100% { opacity: 0; } }
+  @keyframes bob { 50% { transform: rotate(-1.5deg) translateY(-10px); } }
+  @keyframes sweep { to { background-position: -200% 0; } }
+  .phone { animation: bob 5s ease-in-out infinite; }
+  .sms { animation: sms 7s infinite both; }
+  .sms:nth-child(2) { animation-delay: 0.8s; }
+  .stamp { animation: stamp 7s infinite both; }
+  #go:disabled {
+    background: linear-gradient(90deg, var(--indigo), var(--pink), var(--indigo));
+    background-size: 200% 100%;
+    animation: sweep 1s linear infinite;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- FRONT WEBSITE / LANDING SCREEN -->
+<section id="landing">
+  <div class="landing-nav">
+    <button type="button" class="brand-home-btn" id="landingIconHome" aria-label="Kavach AI Home">
+      <span class="logo-shield">🛡️</span> Kavach AI
+    </button>
+    <div class="landing-actions">
+      <button type="button" class="alt" id="openLogin">Log in</button>
+      <button type="button" class="btn-pink" id="openSignup">Sign up</button>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="badge-pill">🛡️ AI Scam Shield</div>
+        <h1>Kavach AI</h1>
+        <h2>Stop. Check. Then pay.</h2>
+        <p>Spot fake KYC alerts, UPI traps, prize SMS, and risky screenshots in seconds — with clear voice explanations.</p>
+        <div class="hero-cta">
+          <button type="button" class="btn-pink btn-lg" id="heroSignup">Create free account</button>
+          <button type="button" class="btn-gold btn-lg" id="heroLogin">Log in to scan</button>
+        </div>
+        <div class="lang-tags">
+          <span>English</span><span>ಕನ್ನಡ</span><span>हिन्दी</span><span>தமிழ்</span>
+        </div>
+      </div>
+
+      <div class="phone-wrap" aria-hidden="true">
+        <div class="phone">
+          <div class="sms">⚠️ Your account will be blocked today! Update KYC now.</div>
+          <div class="sms">🎉 You won ₹50,000. Pay ₹500 to claim your prize.</div>
+          <div class="stamp">SCAM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-strip">
+    <div class="feat-card">
+      <span class="icon">⚡</span>
+      <h3>Instant Risk Verdict</h3>
+      <p>Paste any SMS, WhatsApp forward, or URL and get red flags right away.</p>
+    </div>
+    <div class="feat-card">
+      <span class="icon">🖼️</span>
+      <h3>Screenshot Scanner</h3>
+      <p>Upload PNG, JPG, or WebP screenshots of chats or payment prompts.</p>
+    </div>
+    <div class="feat-card">
+      <span class="icon">🔊</span>
+      <h3>Voice Alerts</h3>
+      <p>Listen to summaries in English, Kannada, Hindi, or Tamil.</p>
+    </div>
+  </div>
+</section>
+
+<!-- AUTH MODAL (LOGIN / SIGN UP) -->
+<div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="box">
+    <div class="box-top">
+      <h2 id="authTitle">Log in</h2>
+      <button type="button" class="close-btn" id="closeAuth" aria-label="Close">✕</button>
+    </div>
+    <p class="sub" id="authSub">Sign in to check messages and keep your scan history.</p>
+    <label for="user">Username</label>
+    <input id="user" placeholder="e.g. aarav" autocomplete="username" autocapitalize="none" autocorrect="off">
+    <label for="pass">Password</label>
+    <input id="pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+    <div class="msg" id="authMsg" role="alert"></div>
+    <button id="authBtn">Log in</button>
+    <button type="button" class="alt full-btn" id="swap">New here? Sign up</button>
+  </div>
+</div>
+
+<!-- MAIN APP VIEW -->
+<div id="app" hidden>
+  <header class="app-header">
+    <button type="button" class="brand-home-btn" id="appIconHome" title="Return to Home">
+      <span class="logo-shield">🛡️</span> Kavach AI
+    </button>
+    <nav aria-label="Main navigation">
+      <button data-v="home" class="on"><span>🏠</span> Home</button>
+      <button data-v="scan"><span>🔍</span> Scan</button>
+      <button data-v="history"><span>🕘</span> History</button>
+      <button data-v="tips"><span>💡</span> Tips</button>
+      <button data-v="profile"><span>👤</span> Profile</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section id="home">
+      <div class="home-banner">
+        <div>
+          <h1>Welcome back, <span id="homeUser">friend</span></h1>
+          <p>Tap the Kavach AI shield icon anytime to return here. Ready to verify a suspicious message or payment screenshot?</p>
+        </div>
+        <button type="button" class="btn-gold btn-lg" id="homeStartScan">Start a scan →</button>
+      </div>
+
+      <div class="quick-grid">
+        <button type="button" class="quick-tile" data-jump="scan">
+          <span class="icon">🔍</span>
+          <h3>Scan Message</h3>
+          <p>Check SMS, links, or screenshots for scams.</p>
+        </button>
+        <button type="button" class="quick-tile" data-jump="history">
+          <span class="icon">🕘</span>
+          <h3>Scan History</h3>
+          <p>Review your recent verdicts and timestamps.</p>
+        </button>
+        <button type="button" class="quick-tile" data-jump="tips">
+          <span class="icon">💡</span>
+          <h3>Safety Tips</h3>
+          <p>Quick UPI, OTP, and cybercrime helpline rules.</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCAN -->
+    <section id="scan" hidden>
+      <div class="scan-grid">
+        <div class="card">
+          <h2>Check a message or screenshot</h2>
+          <p class="card-sub">Paste text, a link, or upload a screenshot — we'll flag red flags in seconds.</p>
+
+          <div class="chips-label">Try a quick sample:</div>
+          <div class="chips" id="chips"></div>
+
+          <label for="text">Message or link</label>
+          <textarea id="text" rows="4" placeholder="Paste the SMS, WhatsApp forward or link here..."></textarea>
+
+          <label for="file">Or upload a screenshot (PNG, JPG, WebP)</label>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+          <img id="preview" alt="Selected screenshot" hidden>
+
+          <label for="lang">Explanation language</label>
+          <select id="lang">
+            <option>English</option>
+            <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+            <option value="Hindi">हिन्दी (Hindi)</option>
+            <option value="Tamil">தமிழ் (Tamil)</option>
+          </select>
+
+          <div class="row-actions">
+            <button id="go">Verify now</button>
+            <button type="button" class="alt" id="clear">Clear</button>
+          </div>
+          <div class="msg" id="scanMsg" role="alert"></div>
+        </div>
+
+        <div>
+          <div class="card result-placeholder" id="placeholder">
+            <div class="big-icon">🛡️</div>
+            <h3>Ready to scan</h3>
+            <p>Your risk verdict, red flags, and voice alert will appear right here.</p>
+          </div>
+
+          <div class="card result" id="result" hidden>
+            <span class="result-badge">Verdict</span>
+            <h2 id="level"></h2>
+            <ul id="reasons"></ul>
+            <p id="summary"></p>
+            <button id="speak">🔊 Listen to alert</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="card" hidden>
+      <h2>Your recent checks</h2>
+      <p class="card-sub">Stored privately in your browser (last 20 scans).</p>
+      <div id="list"></div>
+      <div style="margin-top:16px">
+        <button type="button" class="danger" id="wipe">Clear history</button>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips" class="card" hidden>
+      <h2>Stay one step ahead</h2>
+      <p class="card-sub">Simple rules that stop 99% of online scams.</p>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <span class="icon">🔐</span>
+          <h4>Protect OTP & PIN</h4>
+          <p>Never share an OTP or UPI PIN with anyone — banks will never ask for them.</p>
+        </div>
+        <div class="tip-box">
+          <span class="icon">💸</span>
+          <h4>Receiving is free</h4>
+          <p>You never need to enter a UPI PIN or scan a QR code just to receive money.</p>
+        </div>
+        <div class="tip-box">
+          <span class="icon">🏦</span>
+          <h4>Skip shady links</h4>
+          <p>Always open your bank's official app directly instead of tapping SMS links.</p>
+        </div>
+        <div class="tip-box">
+          <span class="icon">🚨</span>
+          <h4>Report immediately</h4>
+          <p>Suspect fraud? Report at <strong>cybercrime.gov.in</strong> or dial <strong>1930</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="card profile-card" hidden>
+      <div class="avatar" id="avatar">U</div>
+      <h2 id="who">Profile</h2>
+      <p class="card-sub">This demo account and its scan history are saved locally in your browser.</p>
+      <button type="button" class="danger" id="out">Log out</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const memStorage = {};
+const load = (k, d) => {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw !== null ? JSON.parse(raw) : d;
+  } catch {
+    return k in memStorage ? memStorage[k] : d;
+  }
+};
+const save = (k, v) => {
+  memStorage[k] = v;
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+};
+
+let signup = false, me = null, summary = '';
+
+function setAuthMode(isSignup) {
+  signup = isSignup;
+  $('authTitle').textContent = $('authBtn').textContent = signup ? 'Sign up' : 'Log in';
+  $('authSub').textContent = signup
+    ? 'Create a local account to save your scam scan history.'
+    : 'Sign in to check messages and keep your scan history.';
+  $('swap').textContent = signup ? 'Have an account? Log in' : 'New here? Sign up';
+  $('pass').autocomplete = signup ? 'new-password' : 'current-password';
+  $('authMsg').textContent = '';
+}
+
+function openAuth(isSignup) {
+  setAuthMode(isSignup);
+  $('authModal').hidden = false;
+  $('user').focus();
+}
+
+$('openLogin').onclick = () => openAuth(false);
+$('heroLogin').onclick = () => openAuth(false);
+$('openSignup').onclick = () => openAuth(true);
+$('heroSignup').onclick = () => openAuth(true);
+$('closeAuth').onclick = () => { $('authModal').hidden = true; };
+$('authModal').onclick = e => { if (e.target === $('authModal')) $('authModal').hidden = true; };
+$('swap').onclick = () => setAuthMode(!signup);
+
+$('landingIconHome').onclick = () => {
+  $('authModal').hidden = true;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+async function hash(s) {
+  if (window.crypto && crypto.subtle && window.isSecureContext) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  let h1 = 2166136261, h2 = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 ^= c; h1 = Math.imul(h1, 16777619);
+    h2 ^= c + i; h2 = Math.imul(h2, 16777619);
+  }
+  return 'fnv:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+
+$('authBtn').onclick = async () => {
+  const u = $('user').value.trim().toLowerCase(), p = $('pass').value;
+  if (!u || p.length < 6) return $('authMsg').textContent = 'Enter a username and a password of 6+ characters.';
+  try {
+    const users = load('users', {}), h = await hash(u + ':' + p);
+    if (signup) {
+      if (users[u]) return $('authMsg').textContent = 'That username is already taken.';
+      users[u] = h; save('users', users);
+    } else if (users[u] !== h) {
+      return $('authMsg').textContent = 'Wrong username or password.';
+    }
+    me = u; $('pass').value = ''; $('authMsg').textContent = '';
+    $('authModal').hidden = true;
+    $('landing').hidden = true;
+    $('app').hidden = false;
+    $('who').textContent = u;
+    $('homeUser').textContent = u;
+    $('avatar').textContent = u.charAt(0).toUpperCase();
+    show('home');
+  } catch (err) {
+    $('authMsg').textContent = 'Login failed on this browser: ' + (err && err.message ? err.message : 'storage/crypto blocked');
+  }
+};
+
+$('pass').onkeydown = e => { if (e.key === 'Enter') $('authBtn').click(); };
+$('out').onclick = () => location.reload();
+
+function show(v) {
+  ['home', 'scan', 'history', 'tips', 'profile'].forEach(id => $(id).hidden = id !== v);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'history') drawHistory();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+$('appIconHome').onclick = () => show('home');
+$('homeStartScan').onclick = () => show('scan');
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
+document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => show(b.dataset.jump));
+
+function drawHistory() {
+  const items = load('history:' + me, []);
+  if (!items.length) {
+    $('list').innerHTML = '<p style="color:#5c4b6e">No checks yet. Run your first scan from the Scan tab!</p>';
+    return;
+  }
+  $('list').replaceChildren(...items.map(i => {
+    const wrap = document.createElement('div');
+    wrap.className = 'history-item';
+    const cls = i.level === 'Safe' ? 'risk-safe' : i.level === 'High Risk' ? 'risk-high' : 'risk-mid';
+    wrap.innerHTML = `
+      <div>
+        <div class="meta">${i.time}</div>
+        <div class="txt"></div>
+      </div>
+      <span class="risk-pill ${cls}"></span>`;
+    wrap.querySelector('.txt').textContent = i.text;
+    wrap.querySelector('.risk-pill').textContent = i.level;
+    return wrap;
+  }));
+}
+$('wipe').onclick = () => { save('history:' + me, []); drawHistory(); };
+
+Object.entries({
+  '⚡ Electricity scam': 'Your electricity will face disconnection tonight. Pay now at http://bill-pay.example.com',
+  '🏦 KYC scam': 'Your account blocked. Update KYC at http://sbi-kyc.example.com and share OTP.',
+  '🎁 Prize scam': 'You won a lottery! Claim prize by sending Rs 500.',
+  '✅ Official link': 'https://www.onlinesbi.sbi'
+}).forEach(([name, sample]) => {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = () => { reset(); $('text').value = sample; };
+  $('chips').append(b);
+});
+
+function reset() {
+  $('text').value = $('file').value = $('scanMsg').textContent = '';
+  $('preview').hidden = $('result').hidden = true;
+  $('placeholder').hidden = false;
+}
+$('clear').onclick = reset;
+
+$('file').onchange = () => {
+  const f = $('file').files[0];
+  $('preview').hidden = true; $('scanMsg').textContent = '';
+  if (!f) return;
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) {
+    $('file').value = '';
+    return $('scanMsg').textContent = 'Unsupported file. Upload a PNG, JPG or WebP image.';
+  }
+  $('preview').src = URL.createObjectURL(f); $('preview').hidden = false;
+};
+
+$('go').onclick = async () => {
+  const f = $('file').files[0], text = $('text').value.trim(), language = $('lang').value;
+  $('result').hidden = true; $('placeholder').hidden = false; $('scanMsg').textContent = '';
+  if (!f && !text) return $('scanMsg').textContent = 'Paste a message or choose a screenshot first.';
+  $('go').disabled = true; $('go').textContent = 'Checking...';
+  try {
+    let res;
+    if (f) {
+      const body = new FormData(); body.append('file', f); body.append('language', language);
+      res = await fetch('/analyze-image', { method: 'POST', body });
+    } else {
+      res = await fetch('/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, language })
+      });
+    }
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    $('level').textContent = d.risk_level;
+    $('result').style.setProperty('--c', d.risk_level === 'Safe' ? 'var(--green)' : d.risk_level === 'High Risk' ? 'var(--red)' : 'var(--amber)');
+    $('reasons').replaceChildren(...d.reasons.map(r => Object.assign(document.createElement('li'), { textContent: r })));
+    $('summary').textContent = summary = d.spoken_summary;
+    $('placeholder').hidden = true;
+    $('result').hidden = false;
+    const items = load('history:' + me, []);
+    items.unshift({ time: new Date().toLocaleString(), level: d.risk_level, text: f ? 'Screenshot upload' : text.slice(0, 75) });
+    save('history:' + me, items.slice(0, 20));
+  } catch {
+    $('scanMsg').textContent = 'Could not check this. Make sure the server is running and you are online.';
+  }
+  $('go').disabled = false; $('go').textContent = 'Verify now';
+};
+
+$('speak').onclick = async () => {
+  try {
+    const res = await fetch('/speak', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: summary, language: $('lang').value })
+    });
+    if (!res.ok) throw new Error();
+    await new Audio(URL.createObjectURL(await res.blob())).play();
+  } catch {
+    $('scanMsg').textContent = 'Voice alert is unavailable right now.';
+  }
+};
+</script>
+</body>
+</html>
