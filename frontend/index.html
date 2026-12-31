@@ -273,4 +273,601 @@ header {
   border: 2px solid #fff;
 }
 
-nav { display: flex; gap:
+nav { display: flex; gap: 10px; }
+nav button {
+  background: #2b1642;
+  color: #fff;
+  border-color: #4f2d73;
+  box-shadow: none;
+  padding: 8px 16px;
+  font-size: 15px;
+}
+nav button:hover:not(:disabled) { background: #3f225f; transform: translateY(-2px); box-shadow: none; }
+nav button.on {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: var(--gold);
+  box-shadow: 3px 3px 0 var(--pink);
+}
+
+main {
+  max-width: 1080px;
+  margin: 28px auto 60px;
+  padding: 0 20px;
+}
+
+/* Scan View Split Grid on Desktop */
+.scan-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 26px;
+  align-items: start;
+}
+
+.card {
+  background: #fff;
+  border: 4px solid var(--ink);
+  border-radius: 26px;
+  padding: 26px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-lg);
+}
+.card > h2 { font-size: 28px; margin-bottom: 6px; }
+.card-sub { color: #5c4b6e; margin: 0 0 18px; font-size: 15px; }
+
+/* Quick Sample Chips */
+.chips-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #5c4b6e; margin-bottom: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
+.chips button {
+  font-size: 13.5px;
+  padding: 6px 14px;
+  box-shadow: 2px 2px 0 var(--ink);
+  background: #fff3c7;
+}
+.chips button:nth-child(even) { background: #d4fbf1; }
+
+/* Upload Box */
+.upload-zone {
+  position: relative;
+  margin: 6px 0 14px;
+}
+input[type=file] {
+  border-style: dashed;
+  border-color: var(--indigo);
+  background: #f5f0ff;
+  padding: 18px;
+  margin: 0;
+  cursor: pointer;
+}
+input[type=file]::file-selector-button {
+  font: 800 14px 'Baloo 2', sans-serif;
+  background: var(--indigo);
+  color: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  padding: 6px 14px;
+  margin-right: 12px;
+  cursor: pointer;
+}
+
+.row-actions {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  margin-top: 6px;
+}
+.row-actions #go { margin-bottom: 0; }
+.row-actions #clear { padding: 13px 20px; }
+
+/* Result Card */
+.result {
+  background: var(--c, var(--indigo));
+  color: #fff;
+  border: 4px solid var(--ink);
+  box-shadow: 10px 10px 0 var(--ink);
+  position: sticky;
+  top: 90px;
+}
+.result-badge {
+  display: inline-block;
+  background: rgba(0,0,0,0.22);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font: 800 13px 'Baloo 2', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+.result h2 { font-size: clamp(34px, 4vw, 48px); text-transform: uppercase; margin-bottom: 14px; }
+
+.result-placeholder {
+  background: #f6efff;
+  border: 4px dashed #9d7dc9;
+  box-shadow: none;
+  text-align: center;
+  padding: 44px 24px;
+  color: #4b3863;
+}
+.result-placeholder .big-icon { font-size: 52px; margin-bottom: 10px; }
+
+#reasons { list-style: none; padding: 0; margin: 0 0 16px; }
+#reasons li {
+  background: #fff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 14px;
+  padding: 11px 14px;
+  margin: 10px 0;
+  font-weight: 600;
+  box-shadow: 3px 3px 0 rgba(0,0,0,0.18);
+}
+
+#summary {
+  background: rgba(255,255,255,0.16);
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 15.5px;
+  margin: 0 0 18px;
+}
+
+#speak { background: #fff; color: var(--ink); width: 100%; }
+
+/* History & Tips */
+.history-item {
+  background: #fff;
+  border: 3px solid var(--ink);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin: 12px 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 4px 4px 0 var(--indigo);
+}
+.history-item .meta { font-size: 13px; color: #5c4b6e; }
+.history-item .txt { font-weight: 600; margin-top: 2px; word-break: break-word; }
+.risk-pill {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 99px;
+  font: 800 12px 'Baloo 2', sans-serif;
+  text-transform: uppercase;
+  border: 2px solid var(--ink);
+  color: #fff;
+}
+.risk-safe { background: var(--green); }
+.risk-high { background: var(--red); }
+.risk-mid { background: var(--amber); }
+
+.tips-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.tip-box {
+  background: #fff7db;
+  border: 3px solid var(--ink);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+.tip-box:nth-child(even) { background: #e1fdf5; }
+.tip-box .icon { font-size: 28px; margin-bottom: 6px; display: block; }
+.tip-box h4 { font-size: 19px; margin-bottom: 4px; }
+.tip-box p { margin: 0; font-size: 14.5px; }
+
+.profile-card {
+  max-width: 540px;
+  margin: 0 auto;
+  text-align: center;
+}
+.avatar {
+  width: 78px;
+  height: 78px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: 4px solid var(--ink);
+  display: grid;
+  place-items: center;
+  font: 800 34px 'Baloo 2', sans-serif;
+  box-shadow: 4px 4px 0 var(--pink);
+}
+
+#preview {
+  max-width: 100%;
+  max-height: 220px;
+  display: block;
+  border-radius: 14px;
+  border: 3px solid var(--ink);
+  margin: 12px 0;
+}
+.msg { color: var(--red); font-weight: 700; min-height: 24px; margin-top: 8px; font-size: 14.5px; }
+
+/* ============ MOBILE RESPONSIVE ============ */
+@media (max-width: 920px) {
+  #auth { grid-template-columns: 1fr; }
+  .brand { border-right: 0; border-bottom: 6px solid var(--ink); padding: 32px 20px; }
+  .auth-side { order: -1; padding: 24px 16px; }
+  .phone { width: 220px; height: 390px; padding-top: 42px; }
+  .stamp { font-size: 38px; left: 16px; bottom: 44px; }
+  .scan-grid { grid-template-columns: 1fr; }
+  .result { position: static; }
+}
+
+@media (max-width: 640px) {
+  header { padding: 12px 16px; justify-content: center; }
+  nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--ink);
+    border-top: 4px solid var(--pink);
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    gap: 6px;
+    z-index: 100;
+  }
+  nav button {
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    padding: 8px 6px;
+    font-size: 12px;
+    border-radius: 14px;
+  }
+  main { margin: 18px auto 96px; padding: 0 14px; }
+  .card { padding: 20px 16px; border-radius: 22px; box-shadow: 6px 6px 0 var(--indigo); }
+  .row-actions { grid-template-columns: 1fr; }
+  .history-item { flex-direction: column; }
+}
+
+/* ============ ANIMATIONS ============ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes in { from { opacity: 0; transform: translateY(24px) scale(0.97); } }
+  @keyframes sms { 0%, 8% { opacity: 0; transform: translateY(24px); } 16%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+  @keyframes stamp { 0%, 48% { opacity: 0; transform: scale(2.6) rotate(10deg); } 56%, 90% { opacity: 1; transform: scale(1) rotate(-13deg); } 100% { opacity: 0; } }
+  @keyframes bob { 50% { transform: rotate(-1.5deg) translateY(-10px); } }
+  @keyframes sweep { to { background-position: -200% 0; } }
+
+  .phone { animation: bob 5s ease-in-out infinite; }
+  .sms { animation: sms 7s infinite both; }
+  .sms:nth-child(2) { animation-delay: 0.8s; }
+  .stamp { animation: stamp 7s infinite both; }
+  .box, .card, .pitch { animation: in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+  #go:disabled {
+    background: linear-gradient(90deg, var(--indigo), var(--pink), var(--indigo));
+    background-size: 200% 100%;
+    animation: sweep 1s linear infinite;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- AUTHENTICATION VIEW -->
+<section id="auth">
+  <div class="brand">
+    <div class="pitch">
+      <div class="badge-pill">🛡️ AI Scam Shield</div>
+      <h1>Kavach AI</h1>
+      <h3>Stop. Check. Then pay.</h3>
+      <p>Instant scam detection for suspicious SMS, WhatsApp forwards, links, and payment screenshots.</p>
+      <div class="lang-tags">
+        <span>English</span><span>ಕನ್ನಡ</span><span>हिन्दी</span><span>தமிழ்</span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="sms">⚠️ Your account will be blocked today! Update KYC now.</div>
+      <div class="sms">🎉 You won ₹50,000. Pay ₹500 to claim your prize.</div>
+      <div class="stamp">SCAM</div>
+    </div>
+  </div>
+
+  <div class="auth-side">
+    <div class="box">
+      <h2 id="authTitle">Log in</h2>
+      <p class="sub">Sign in to check messages and keep your scan history.</p>
+      <label for="user">Username</label>
+      <input id="user" placeholder="e.g. aarav" autocomplete="username" autocapitalize="none" autocorrect="off">
+      <label for="pass">Password</label>
+      <input id="pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+      <div class="msg" id="authMsg" role="alert"></div>
+      <button id="authBtn">Log in</button>
+      <button class="alt full-btn" id="swap">New here? Create an account</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN APP VIEW -->
+<div id="app" hidden>
+  <header>
+    <h2 class="logo"><span class="logo-shield">🛡️</span> Kavach AI</h2>
+    <nav aria-label="Main navigation">
+      <button data-v="scan" class="on"><span>🔍</span> Scan</button>
+      <button data-v="history"><span>🕘</span> History</button>
+      <button data-v="tips"><span>💡</span> Tips</button>
+      <button data-v="profile"><span>👤</span> Profile</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- SCAN -->
+    <section id="scan">
+      <div class="scan-grid">
+        <div class="card">
+          <h2>Check a message or screenshot</h2>
+          <p class="card-sub">Paste text, a link, or upload a screenshot — we'll flag red flags in seconds.</p>
+
+          <div class="chips-label">Try a quick sample:</div>
+          <div class="chips" id="chips"></div>
+
+          <label for="text">Message or link</label>
+          <textarea id="text" rows="4" placeholder="Paste the SMS, WhatsApp forward or link here..."></textarea>
+
+          <label for="file">Or upload a screenshot (PNG, JPG, WebP)</label>
+          <div class="upload-zone">
+            <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+          </div>
+          <img id="preview" alt="Selected screenshot" hidden>
+
+          <label for="lang">Explanation language</label>
+          <select id="lang">
+            <option>English</option>
+            <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
+            <option value="Hindi">हिन्दी (Hindi)</option>
+            <option value="Tamil">தமிழ் (Tamil)</option>
+          </select>
+
+          <div class="row-actions">
+            <button id="go">Verify now</button>
+            <button class="alt" id="clear">Clear</button>
+          </div>
+          <div class="msg" id="scanMsg" role="alert"></div>
+        </div>
+
+        <!-- Result Panel -->
+        <div>
+          <div class="card result-placeholder" id="placeholder">
+            <div class="big-icon">🛡️</div>
+            <h3>Ready to scan</h3>
+            <p>Your risk verdict, red flags, and voice alert will appear right here.</p>
+          </div>
+
+          <div class="card result" id="result" hidden>
+            <span class="result-badge">Verdict</span>
+            <h2 id="level"></h2>
+            <ul id="reasons"></ul>
+            <p id="summary"></p>
+            <button id="speak">🔊 Listen to alert</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORY -->
+    <section id="history" class="card" hidden>
+      <h2>Your recent checks</h2>
+      <p class="card-sub">Stored privately in your browser (last 20 scans).</p>
+      <div id="list"></div>
+      <div style="margin-top:16px">
+        <button class="danger" id="wipe">Clear history</button>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips" class="card" hidden>
+      <h2>Stay one step ahead</h2>
+      <p class="card-sub">Simple rules that stop 99% of online scams.</p>
+      <div class="tips-grid">
+        <div class="tip-box">
+          <span class="icon">🔐</span>
+          <h4>Protect OTP & PIN</h4>
+          <p>Never share an OTP or UPI PIN with anyone — banks will never ask for them.</p>
+        </div>
+        <div class="tip-box">
+          <span class="icon">💸</span>
+          <h4>Receiving is free</h4>
+          <p>You never need to enter a UPI PIN or scan a QR code just to receive money.</p>
+        </div>
+        <div class="tip-box">
+          <span class="icon">🏦</span>
+          <h4>Skip shady links</h4>
+          <p>Always open your bank's official app directly instead of tapping SMS links.</p>
+        </div>
+        <div class="tip-box">
+          <span class="icon">🚨</span>
+          <h4>Report immediately</h4>
+          <p>Suspect fraud? Report at <strong>cybercrime.gov.in</strong> or dial <strong>1930</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profile" class="card profile-card" hidden>
+      <div class="avatar" id="avatar">U</div>
+      <h2 id="who">Profile</h2>
+      <p class="card-sub">This demo account and its scan history are saved locally in your browser.</p>
+      <button class="danger" id="out">Log out</button>
+    </section>
+  </main>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const memStorage = {};
+const load = (k, d) => {
+  try {
+    const raw = localStorage.getItem(k);
+    return raw !== null ? JSON.parse(raw) : d;
+  } catch {
+    return k in memStorage ? memStorage[k] : d;
+  }
+};
+const save = (k, v) => {
+  memStorage[k] = v;
+  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
+};
+let signup = false, me = null, summary = '';
+
+async function hash(s) {
+  if (window.crypto && crypto.subtle && window.isSecureContext) {
+    const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+    return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+  }
+  // Fallback ONLY for local HTTP LAN testing (use HTTPS in production)
+  let h1 = 2166136261, h2 = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    h1 ^= c; h1 = Math.imul(h1, 16777619);
+    h2 ^= c + i; h2 = Math.imul(h2, 16777619);
+  }
+  return 'fnv:' + (h1 >>> 0).toString(16).padStart(8, '0') + (h2 >>> 0).toString(16).padStart(8, '0');
+}
+
+$('swap').onclick = () => {
+  signup = !signup;
+  $('authTitle').textContent = $('authBtn').textContent = signup ? 'Create account' : 'Log in';
+  $('swap').textContent = signup ? 'Have an account? Log in' : 'New here? Create an account';
+  $('authMsg').textContent = '';
+};
+
+$('authBtn').onclick = async () => {
+  const u = $('user').value.trim().toLowerCase(), p = $('pass').value;
+  if (!u || p.length < 6) return $('authMsg').textContent = 'Enter a username and a password of 6+ characters.';
+  try {
+    const users = load('users', {}), h = await hash(u + ':' + p);
+    if (signup) {
+      if (users[u]) return $('authMsg').textContent = 'That username is already taken.';
+      users[u] = h; save('users', users);
+    } else if (users[u] !== h) {
+      return $('authMsg').textContent = 'Wrong username or password.';
+    }
+    me = u; $('pass').value = ''; $('authMsg').textContent = '';
+    $('auth').hidden = true; $('app').hidden = false;
+    $('who').textContent = u;
+    $('avatar').textContent = u.charAt(0).toUpperCase();
+    show('scan');
+  } catch (err) {
+    $('authMsg').textContent = 'Login failed on this browser: ' + (err && err.message ? err.message : 'storage/crypto blocked');
+  }
+};
+
+$('pass').onkeydown = e => { if (e.key === 'Enter') $('authBtn').click(); };
+$('out').onclick = () => location.reload();
+
+function show(v) {
+  ['scan', 'history', 'tips', 'profile'].forEach(id => $(id).hidden = id !== v);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  if (v === 'history') drawHistory();
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
+
+function drawHistory() {
+  const items = load('history:' + me, []);
+  if (!items.length) {
+    $('list').innerHTML = '<p style="color:#5c4b6e">No checks yet. Run your first scan from the Scan tab!</p>';
+    return;
+  }
+  $('list').replaceChildren(...items.map(i => {
+    const wrap = document.createElement('div');
+    wrap.className = 'history-item';
+    const cls = i.level === 'Safe' ? 'risk-safe' : i.level === 'High Risk' ? 'risk-high' : 'risk-mid';
+    wrap.innerHTML = `
+      <div>
+        <div class="meta">${i.time}</div>
+        <div class="txt"></div>
+      </div>
+      <span class="risk-pill ${cls}"></span>`;
+    wrap.querySelector('.txt').textContent = i.text;
+    wrap.querySelector('.risk-pill').textContent = i.level;
+    return wrap;
+  }));
+}
+$('wipe').onclick = () => { save('history:' + me, []); drawHistory(); };
+
+Object.entries({
+  '⚡ Electricity scam': 'Your electricity will face disconnection tonight. Pay now at http://bill-pay.example.com',
+  '🏦 KYC scam': 'Your account blocked. Update KYC at http://sbi-kyc.example.com and share OTP.',
+  '🎁 Prize scam': 'You won a lottery! Claim prize by sending Rs 500.',
+  '✅ Official link': 'https://www.onlinesbi.sbi'
+}).forEach(([name, sample]) => {
+  const b = document.createElement('button');
+  b.textContent = name;
+  b.onclick = () => { reset(); $('text').value = sample; };
+  $('chips').append(b);
+});
+
+function reset() {
+  $('text').value = $('file').value = $('scanMsg').textContent = '';
+  $('preview').hidden = $('result').hidden = true;
+  $('placeholder').hidden = false;
+}
+$('clear').onclick = reset;
+
+$('file').onchange = () => {
+  const f = $('file').files[0];
+  $('preview').hidden = true; $('scanMsg').textContent = '';
+  if (!f) return;
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(f.type)) {
+    $('file').value = '';
+    return $('scanMsg').textContent = 'Unsupported file. Upload a PNG, JPG or WebP image.';
+  }
+  $('preview').src = URL.createObjectURL(f); $('preview').hidden = false;
+};
+
+$('go').onclick = async () => {
+  const f = $('file').files[0], text = $('text').value.trim(), language = $('lang').value;
+  $('result').hidden = true; $('placeholder').hidden = false; $('scanMsg').textContent = '';
+  if (!f && !text) return $('scanMsg').textContent = 'Paste a message or choose a screenshot first.';
+  $('go').disabled = true; $('go').textContent = 'Checking...';
+  try {
+    let res;
+    if (f) {
+      const body = new FormData(); body.append('file', f); body.append('language', language);
+      res = await fetch('/analyze-image', { method: 'POST', body });
+    } else {
+      res = await fetch('/analyze', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: text, language })
+      });
+    }
+    if (!res.ok) throw new Error();
+    const d = await res.json();
+    $('level').textContent = d.risk_level;
+    $('result').style.setProperty('--c', d.risk_level === 'Safe' ? 'var(--green)' : d.risk_level === 'High Risk' ? 'var(--red)' : 'var(--amber)');
+    $('reasons').replaceChildren(...d.reasons.map(r => Object.assign(document.createElement('li'), { textContent: r })));
+    $('summary').textContent = summary = d.spoken_summary;
+    $('placeholder').hidden = true;
+    $('result').hidden = false;
+    const items = load('history:' + me, []);
+    items.unshift({ time: new Date().toLocaleString(), level: d.risk_level, text: f ? 'Screenshot upload' : text.slice(0, 75) });
+    save('history:' + me, items.slice(0, 20));
+  } catch {
+    $('scanMsg').textContent = 'Could not check this. Make sure the server is running and you are online.';
+  }
+  $('go').disabled = false; $('go').textContent = 'Verify now';
+};
+
+$('speak').onclick = async () => {
+  try {
+    const res = await fetch('/speak', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: summary, language: $('lang').value })
+    });
+    if (!res.ok) throw new Error();
+    await new Audio(URL.createObjectURL(await res.blob())).play();
+  } catch {
+    $('scanMsg').textContent = 'Voice alert is unavailable right now.';
+  }
+};
+</script>
+</body>
+</html>
