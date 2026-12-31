@@ -7,21 +7,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #eef2f6;
+  --bg: #070c16;
+  --bg-light: #e8edf4;
+  --panel: #0d1626;
+  --panel-2: #122036;
   --surface: #ffffff;
-  --surface-subtle: #f8fafc;
+  --surface-2: #f4f7fb;
   --ink: #0f172a;
   --muted: #475569;
-  --navy: #0b1324;
-  --navy-2: #152238;
-  --border: #cbd5e1;
-  --border-dark: #26354d;
-  --accent: #0284c7;
-  --accent-bright: #38bdf8;
-  --teal: #0f766e;
-  --red: #dc2626;
-  --amber: #d97706;
-  --green: #15803d;
+  --text-dark: #e6edf7;
+  --text-dim: #94a3b8;
+  --line: #cbd5e1;
+  --line-dark: #213452;
+  --cyan: #0ea5e9;
+  --cyan-glow: #38bdf8;
+  --teal: #14b8a6;
+  --red: #ef4444;
+  --amber: #f59e0b;
+  --green: #10b981;
   --radius: 14px;
   --radius-lg: 20px;
 }
@@ -33,7 +36,7 @@ body {
   margin: 0;
   font: 15.5px/1.6 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--bg-light);
   min-height: 100vh;
   overflow-x: hidden;
 }
@@ -42,26 +45,119 @@ h1, h2, h3, h4 {
   font-family: 'Space Grotesk', system-ui, sans-serif;
   margin: 0 0 8px;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.14;
 }
 
-/* ============ FRONT LANDING / HOME SCREEN ============ */
-#landing { min-height: 100vh; display: flex; flex-direction: column; }
+/* ============ LOCOMOTIVE MOTION KEYFRAMES ============ */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gridDrift {
+    0% { background-position: 0 0, 0 0; }
+    100% { background-position: 48px 48px, -48px 48px; }
+  }
+  @keyframes radarSweep {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  @keyframes pulseRing {
+    0%, 100% { transform: scale(1); opacity: 0.65; }
+    50% { transform: scale(1.18); opacity: 0.12; }
+  }
+  @keyframes scanBeam {
+    0% { top: 0%; opacity: 0; }
+    15% { opacity: 0.85; }
+    85% { opacity: 0.85; }
+    100% { top: 100%; opacity: 0; }
+  }
+  @keyframes cardEnter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes barFlow {
+    0% { background-position: 0 0; }
+    100% { background-position: 28px 0; }
+  }
+}
 
-.landing-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 14px;
-  padding: 14px 28px;
-  background: var(--navy);
+/* ============ SHARED BUTTONS & INPUTS ============ */
+label { font-weight: 600; font-size: 13.5px; color: var(--ink); display: block; }
+input, textarea, select {
+  width: 100%;
+  padding: 11px 13px;
+  margin: 6px 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  background: var(--surface-2);
+  color: var(--ink);
+  transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  background: #fff;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+}
+textarea { resize: vertical; min-height: 112px; }
+
+button {
+  font: 600 14.5px 'Inter', sans-serif;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #0284c7, #0d9488);
   color: #fff;
-  border-bottom: 1px solid var(--border-dark);
-  position: sticky;
-  top: 0;
-  z-index: 40;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.18s ease, filter 0.18s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
+button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.22) 50%, transparent 75%);
+  transform: translateX(-140%);
+  transition: transform 0.55s ease;
+}
+button:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 8px 20px rgba(2, 132, 199, 0.28); }
+button:hover:not(:disabled)::after { transform: translateX(140%); }
+button:active:not(:disabled) { transform: translateY(0) scale(0.985); }
+button:disabled { opacity: 0.65; cursor: not-allowed; }
 
+button.ghost {
+  background: rgba(255,255,255,0.06);
+  color: #e2e8f0;
+  border-color: var(--line-dark);
+}
+button.ghost:hover:not(:disabled) { background: rgba(56, 189, 248, 0.14); border-color: rgba(56,189,248,0.45); box-shadow: none; }
+
+button.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+button.secondary:hover:not(:disabled) { background: var(--surface-2); border-color: #94a3b8; box-shadow: none; }
+
+button.danger {
+  background: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+button.danger:hover:not(:disabled) { background: #fee2e2; box-shadow: none; }
+
+.btn-lg { padding: 12px 22px; font-size: 15.5px; }
+.full-btn { width: 100%; }
+#authBtn, #go { width: 100%; padding: 12px 20px; font-size: 15.5px; margin-bottom: 10px; }
+
+/* ============ HEADER / BRAND ============ */
 .brand-home-btn {
   background: transparent;
   border: 0;
@@ -73,94 +169,213 @@ h1, h2, h3, h4 {
   gap: 10px;
   cursor: pointer;
 }
+.brand-home-btn::after { display: none; }
+.brand-home-btn:hover:not(:disabled) { transform: none; box-shadow: none; }
 
 .logo-shield {
-  width: 34px;
-  height: 34px;
-  border-radius: 9px;
-  background: linear-gradient(135deg, var(--accent), var(--teal));
+  position: relative;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cyan), var(--teal));
   color: #fff;
   display: grid;
   place-items: center;
   font-size: 16px;
-  border: 1px solid rgba(255,255,255,0.2);
+  border: 1px solid rgba(255,255,255,0.28);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
+}
+.logo-shield::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 13px;
+  border: 1px solid rgba(56, 189, 248, 0.55);
+  animation: pulseRing 2.8s ease-in-out infinite;
+  pointer-events: none;
 }
 
+/* ============ FRONT LANDING / FULL HOME PAGE ============ */
+#landing { min-height: 100vh; display: flex; flex-direction: column; }
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 28px;
+  background: rgba(7, 12, 22, 0.92);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-bottom: 1px solid var(--line-dark);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
 .landing-actions { display: flex; gap: 10px; align-items: center; }
 
+/* Live Threat Ticker */
+.ticker {
+  background: #09111f;
+  border-bottom: 1px solid var(--line-dark);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 8px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 32px;
+  animation: tickerScroll 26s linear infinite;
+}
+.ticker-track span { display: inline-flex; align-items: center; gap: 8px; }
+.t-red { color: #f87171; }
+.t-amber { color: #fbbf24; }
+.t-cyan { color: #38bdf8; }
+
 .hero {
+  position: relative;
   background:
-    radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.22), transparent 45%),
-    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    radial-gradient(circle at 80% 25%, rgba(14, 165, 233, 0.22), transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(20, 184, 166, 0.14), transparent 42%),
+    linear-gradient(180deg, #070d19 0%, #0d192e 100%);
   color: #fff;
-  padding: 64px 28px 84px;
-  border-bottom: 1px solid var(--border-dark);
+  padding: 54px 28px 72px;
+  border-bottom: 1px solid var(--line-dark);
+  overflow: hidden;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  animation: gridDrift 14s linear infinite;
+  pointer-events: none;
 }
 
 .hero-inner {
-  max-width: 1120px;
+  max-width: 1180px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1.25fr 0.85fr;
-  gap: 40px;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 36px;
   align-items: center;
+  position: relative;
+  z-index: 2;
 }
 
 .badge-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(56, 189, 248, 0.14);
-  color: var(--accent-bright);
-  font: 600 12.5px 'Inter', sans-serif;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--cyan-glow);
+  font: 600 12px 'Inter', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   padding: 6px 12px;
   border-radius: 999px;
   border: 1px solid rgba(56, 189, 248, 0.35);
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
-.hero h1 { font-size: clamp(40px, 5.5vw, 62px); color: #fff; }
+.hero h1 { font-size: clamp(42px, 5.8vw, 66px); color: #fff; }
 .hero h2 { font-size: clamp(20px, 2.5vw, 26px); color: #cbd5e1; font-weight: 500; margin-bottom: 14px; }
-.hero p { font-size: 16.5px; color: #94a3b8; max-width: 540px; margin: 0 0 26px; }
-
+.hero p { font-size: 16px; color: #94a3b8; max-width: 560px; margin: 0 0 24px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 
-.lang-tags { display: flex; flex-wrap: wrap; gap: 8px; }
-.lang-tags span {
-  background: rgba(255,255,255,0.06);
-  border: 1px solid var(--border-dark);
-  color: #cbd5e1;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 500;
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 560px;
 }
+.kpi {
+  background: rgba(13, 22, 38, 0.85);
+  border: 1px solid var(--line-dark);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.kpi strong { display: block; font: 700 20px 'Space Grotesk', sans-serif; color: var(--cyan-glow); }
+.kpi span { font-size: 12px; color: #94a3b8; }
 
-/* Telemetry / Threat Preview Card */
+/* Radar Telemetry Console */
 .console-card {
-  background: #0d1626;
-  border: 1px solid var(--border-dark);
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
   padding: 20px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+.scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan-glow), transparent);
+  animation: scanBeam 4.4s ease-in-out infinite;
+  pointer-events: none;
 }
 .console-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 12px;
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
   color: #94a3b8;
   padding-bottom: 12px;
   margin-bottom: 14px;
-  border-bottom: 1px solid var(--border-dark);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border-bottom: 1px solid var(--line-dark);
 }
-.dot-live { color: #38bdf8; }
+.radar-box {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 16px;
+  align-items: center;
+  background: #09111f;
+  border: 1px solid #1d304d;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.radar-disc {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background:
+    radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 65%),
+    repeating-radial-gradient(circle, transparent 0 18px, rgba(56, 189, 248, 0.14) 18px 19px);
+  overflow: hidden;
+}
+.radar-sweep {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(56, 189, 248, 0.48) 0deg, transparent 75deg);
+  animation: radarSweep 3.6s linear infinite;
+}
+.meter-row { margin-bottom: 10px; }
+.meter-row:last-child { margin-bottom: 0; }
+.meter-label { display: flex; justify-content: space-between; font-size: 12.5px; color: #cbd5e1; margin-bottom: 4px; }
+.meter-bar { height: 7px; border-radius: 999px; background: #172740; overflow: hidden; }
+.meter-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(45deg, var(--cyan), var(--cyan) 8px, var(--teal) 8px, var(--teal) 16px);
+  background-size: 28px 28px;
+  animation: barFlow 1.6s linear infinite;
+}
 .sample-msg {
-  background: #132036;
-  border: 1px solid #243654;
+  background: var(--panel-2);
+  border: 1px solid #233859;
   border-radius: 12px;
   padding: 12px 14px;
   color: #e2e8f0;
@@ -171,56 +386,80 @@ h1, h2, h3, h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(220, 38, 38, 0.14);
-  border: 1px solid rgba(248, 113, 113, 0.4);
+  gap: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.42);
   color: #fecaca;
   padding: 10px 14px;
   border-radius: 10px;
   font-size: 13px;
   font-weight: 600;
 }
-.verdict-tag {
-  background: var(--red);
-  color: #fff;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  letter-spacing: 0.04em;
-}
+.verdict-tag { background: #dc2626; color: #fff; padding: 3px 9px; border-radius: 6px; font-size: 11px; letter-spacing: 0.05em; }
 
-.features-strip {
-  max-width: 1120px;
+/* Packed Landing Sections */
+.section-wrap {
+  max-width: 1180px;
   width: 100%;
-  margin: -36px auto 48px;
+  margin: 0 auto;
   padding: 0 24px;
+}
+.features-strip {
+  margin-top: -34px;
+  margin-bottom: 34px;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 18px;
+  gap: 16px;
+  position: relative;
+  z-index: 3;
 }
 .feat-card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 22px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
-.feat-card .kicker {
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 6px;
-  display: block;
-}
+.feat-card:hover { transform: translateY(-3px); border-color: var(--cyan); }
+.kicker { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #0284c7; display: block; margin-bottom: 6px; }
 .feat-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
+
+.landing-split {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 20px;
+  margin-bottom: 48px;
+}
+.surface-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+.vector-list { display: grid; gap: 12px; margin-top: 12px; }
+.vector-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  font-size: 14px;
+}
+.sev { font-size: 11px; font-weight: 700; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; color: #fff; }
+.sev-hi { background: #dc2626; }
+.sev-md { background: #d97706; }
 
 /* ============ AUTH MODAL ============ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(11, 19, 36, 0.72);
-  backdrop-filter: blur(5px);
+  background: rgba(7, 12, 22, 0.76);
+  backdrop-filter: blur(6px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -231,91 +470,28 @@ h1, h2, h3, h4 {
   max-width: 420px;
   padding: 28px;
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  animation: cardEnter 0.25s ease both;
 }
 .box-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
 .box .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
 
-/* ============ CONTROLS ============ */
-label { font-weight: 600; font-size: 13.5px; color: var(--ink); display: block; }
-input, textarea, select {
-  width: 100%;
-  padding: 11px 13px;
-  margin: 6px 0 14px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font: inherit;
-  background: var(--surface-subtle);
-  color: var(--ink);
-  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
-}
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  background: #fff;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
-}
-textarea { resize: vertical; min-height: 112px; }
-
-button {
-  font: 600 14.5px 'Inter', sans-serif;
-  padding: 10px 18px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: var(--accent);
-  color: #fff;
-  cursor: pointer;
-  transition: background 0.15s, transform 0.1s, border-color 0.15s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-button:hover:not(:disabled) { background: #0369a1; }
-button:active:not(:disabled) { transform: scale(0.99); }
-button:disabled { opacity: 0.65; cursor: not-allowed; }
-
-button.ghost {
-  background: rgba(255,255,255,0.08);
-  color: #fff;
-  border-color: var(--border-dark);
-}
-button.ghost:hover:not(:disabled) { background: rgba(255,255,255,0.14); }
-
-button.secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--border);
-}
-button.secondary:hover:not(:disabled) { background: var(--surface-subtle); }
-
-button.danger {
-  background: #fef2f2;
-  color: var(--red);
-  border-color: #fecaca;
-}
-button.danger:hover:not(:disabled) { background: #fee2e2; }
-
-.btn-lg { padding: 12px 22px; font-size: 15.5px; }
-.full-btn { width: 100%; }
-#authBtn, #go { width: 100%; padding: 12px 20px; font-size: 15.5px; margin-bottom: 10px; }
-
-/* ============ APP SHELL ============ */
+/* ============ LOGGED-IN APP SHELL ============ */
 header.app-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--navy);
+  background: rgba(7, 12, 22, 0.94);
+  backdrop-filter: blur(10px);
   color: #fff;
   padding: 12px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border-dark);
+  border-bottom: 1px solid var(--line-dark);
 }
-
 nav { display: flex; gap: 6px; }
 nav button {
   background: transparent;
@@ -325,229 +501,150 @@ nav button {
   font-size: 14px;
   border-radius: 9px;
 }
-nav button:hover:not(:disabled) { background: rgba(255,255,255,0.07); color: #fff; }
-nav button.on {
-  background: rgba(56, 189, 248, 0.16);
-  color: #fff;
-  border-color: rgba(56, 189, 248, 0.4);
-}
+nav button::after { display: none; }
+nav button:hover:not(:disabled) { background: rgba(255,255,255,0.07); color: #fff; box-shadow: none; }
+nav button.on { background: rgba(56, 189, 248, 0.16); color: #fff; border-color: rgba(56, 189, 248, 0.45); }
 
-main { max-width: 1120px; margin: 28px auto 64px; padding: 0 24px; }
+main { max-width: 1180px; margin: 26px auto 68px; padding: 0 24px; }
 
 .home-banner {
-  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.22), transparent 45%),
+    linear-gradient(135deg, #070d19 0%, #101f38 100%);
   color: #fff;
-  border: 1px solid var(--border-dark);
+  border: 1px solid var(--line-dark);
   border-radius: var(--radius-lg);
-  padding: 32px;
-  margin-bottom: 22px;
+  padding: 30px;
+  margin-bottom: 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
-.home-banner h1 { font-size: clamp(28px, 4vw, 40px); color: #fff; }
-.home-banner p { margin: 6px 0 0; color: #94a3b8; max-width: 560px; }
+.home-banner h1 { font-size: clamp(28px, 3.8vw, 38px); color: #fff; }
+.home-banner p { margin: 6px 0 0; color: #94a3b8; max-width: 580px; }
 
-.quick-grid {
+.stats-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
 }
-.quick-tile {
+.stat-card {
   background: var(--surface);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 22px;
-  text-align: left;
-  display: block;
-  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px 20px;
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
-.quick-tile:hover:not(:disabled) { background: var(--surface); border-color: var(--accent); }
-.quick-tile .kicker { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; display: block; margin-bottom: 6px; }
-.quick-tile h3 { font-size: 19px; margin-bottom: 4px; }
-.quick-tile p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 400; }
+.stat-card span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: block; }
+.stat-card strong { font: 700 28px 'Space Grotesk', sans-serif; color: var(--ink); margin-top: 4px; display: block; }
 
-.scan-grid {
+.home-workspace {
   display: grid;
-  grid-template-columns: 1.25fr 0.9fr;
-  gap: 24px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
   align-items: start;
 }
 
+.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
+.quick-tile {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  text-align: left;
+  display: block;
+  width: 100%;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.quick-tile::after { display: none; }
+.quick-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--cyan); background: var(--surface); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
+.quick-tile h3 { font-size: 18px; margin-bottom: 4px; }
+.quick-tile p { margin: 0; color: var(--muted); font-size: 13.5px; font-weight: 400; }
+
+.scan-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 24px; align-items: start; }
+
 .card {
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  padding: 26px;
-  margin-bottom: 22px;
-  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  animation: cardEnter 0.3s ease both;
 }
-.card > h2 { font-size: 23px; margin-bottom: 4px; }
-.card-sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
+.card > h2 { font-size: 22px; margin-bottom: 4px; }
+.card-sub { color: var(--muted); margin: 0 0 16px; font-size: 14.5px; }
 
 .chips-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 8px; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.chips button {
-  font-size: 13px;
-  padding: 6px 12px;
-  background: var(--surface-subtle);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-}
-.chips button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: #f0f9ff; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+.chips button { font-size: 13px; padding: 6px 12px; background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; }
+.chips button::after { display: none; }
+.chips button:hover:not(:disabled) { border-color: var(--cyan); color: #0284c7; background: #f0f9ff; box-shadow: none; }
 
-input[type=file] {
-  border-style: dashed;
-  border-color: #94a3b8;
-  background: var(--surface-subtle);
-  padding: 16px;
-  margin: 6px 0 14px;
-  cursor: pointer;
-}
-input[type=file]::file-selector-button {
-  font: 600 13px 'Inter', sans-serif;
-  background: var(--navy);
-  color: #fff;
-  border: 0;
-  border-radius: 8px;
-  padding: 6px 12px;
-  margin-right: 12px;
-  cursor: pointer;
-}
+input[type=file] { border-style: dashed; border-color: #94a3b8; background: var(--surface-2); padding: 16px; margin: 6px 0 14px; cursor: pointer; }
+input[type=file]::file-selector-button { font: 600 13px 'Inter', sans-serif; background: #0d1626; color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; margin-right: 12px; cursor: pointer; }
 
 .row-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 4px; }
 .row-actions #go { margin-bottom: 0; }
 
 .result {
   background: var(--surface);
-  border: 2px solid var(--c, var(--navy));
+  border: 2px solid var(--c, #0d1626);
   border-radius: var(--radius-lg);
-  padding: 26px;
+  padding: 24px;
   position: sticky;
   top: 84px;
-  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.09);
 }
-.result-badge {
-  display: inline-block;
-  background: var(--c, var(--navy));
-  color: #fff;
-  padding: 4px 10px;
-  border-radius: 6px;
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-bottom: 10px;
-}
+.result-badge { display: inline-block; background: var(--c, #0d1626); color: #fff; padding: 4px 10px; border-radius: 6px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 10px; }
 .result h2 { font-size: clamp(28px, 3.5vw, 38px); color: var(--c, var(--ink)); margin-bottom: 14px; }
-
-.result-placeholder {
-  background: var(--surface-subtle);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius-lg);
-  text-align: center;
-  padding: 48px 24px;
-  color: var(--muted);
-}
+.result-placeholder { background: var(--surface-2); border: 1px dashed var(--line); border-radius: var(--radius-lg); text-align: center; padding: 48px 24px; color: var(--muted); }
 
 #reasons { list-style: none; padding: 0; margin: 0 0 16px; }
-#reasons li {
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-left: 4px solid var(--c, var(--accent));
-  border-radius: 10px;
-  padding: 10px 13px;
-  margin: 8px 0;
-  font-size: 14.5px;
-  color: var(--ink);
-}
-#summary {
-  background: #f1f5f9;
-  border: 1px solid var(--border);
-  padding: 12px 14px;
-  border-radius: 10px;
-  font-size: 14.5px;
-  color: var(--ink);
-  margin: 0 0 16px;
-}
-#speak { width: 100%; background: var(--navy); color: #fff; }
-#speak:hover:not(:disabled) { background: var(--navy-2); }
+#reasons li { background: var(--surface-2); border: 1px solid var(--line); border-left: 4px solid var(--c, var(--cyan)); border-radius: 10px; padding: 10px 13px; margin: 8px 0; font-size: 14.5px; }
+#summary { background: #eef2f7; border: 1px solid var(--line); padding: 12px 14px; border-radius: 10px; font-size: 14.5px; margin: 0 0 16px; }
+#speak { width: 100%; background: #0d1626; color: #fff; }
 
-.history-item {
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin: 10px 0;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.history-item .meta { font-size: 12.5px; color: var(--muted); }
-.history-item .txt { font-weight: 500; margin-top: 2px; word-break: break-word; }
-.risk-pill {
-  flex-shrink: 0;
-  padding: 3px 10px;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: #fff;
-}
+.history-item { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; margin: 10px 0; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.history-item .meta { font-size: 12px; color: var(--muted); }
+.history-item .txt { font-weight: 500; margin-top: 2px; word-break: break-word; font-size: 14px; }
+.risk-pill { flex-shrink: 0; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #fff; }
 .risk-safe { background: var(--green); }
-.risk-high { background: var(--red); }
-.risk-mid { background: var(--amber); }
+.risk-high { background: #dc2626; }
+.risk-mid { background: #d97706; }
 
 .tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 8px; }
-.tip-box {
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 18px;
-}
-.tip-box .kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); display: block; margin-bottom: 6px; }
+.tip-box { background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
 .tip-box h4 { font-size: 17px; margin-bottom: 4px; }
 .tip-box p { margin: 0; font-size: 14px; color: var(--muted); }
 
 .profile-card { max-width: 520px; margin: 0 auto; text-align: center; }
-.avatar {
-  width: 68px;
-  height: 68px;
-  margin: 0 auto 12px;
-  border-radius: 16px;
-  background: var(--navy);
-  color: var(--accent-bright);
-  border: 1px solid var(--border-dark);
-  display: grid;
-  place-items: center;
-  font: 700 28px 'Space Grotesk', sans-serif;
-}
+.avatar { width: 68px; height: 68px; margin: 0 auto 12px; border-radius: 16px; background: #0d1626; color: var(--cyan-glow); border: 1px solid var(--line-dark); display: grid; place-items: center; font: 700 28px 'Space Grotesk', sans-serif; }
 
-#preview { max-width: 100%; max-height: 220px; display: block; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; }
-.msg { color: var(--red); font-weight: 600; min-height: 22px; margin-top: 6px; font-size: 13.5px; }
+#preview { max-width: 100%; max-height: 220px; display: block; border-radius: 10px; border: 1px solid var(--line); margin: 12px 0; }
+.msg { color: #dc2626; font-weight: 600; min-height: 22px; margin-top: 6px; font-size: 13.5px; }
 
-@media (max-width: 920px) {
-  .hero-inner { grid-template-columns: 1fr; }
-  .scan-grid { grid-template-columns: 1fr; }
+@media (max-width: 1020px) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  .quick-grid { grid-template-columns: 1fr; }
+  .home-workspace, .landing-split, .hero-inner, .scan-grid { grid-template-columns: 1fr; }
   .result { position: static; }
 }
 
 @media (max-width: 640px) {
-  .landing-nav { padding: 12px 16px; }
-  header.app-header { padding: 12px 16px; }
+  .landing-nav, header.app-header { padding: 12px 16px; }
+  .kpi-row { grid-template-columns: 1fr; }
   nav {
     position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: var(--navy);
-    border-top: 1px solid var(--border-dark);
+    bottom: 0; left: 0; right: 0;
+    background: #070c16;
+    border-top: 1px solid var(--line-dark);
     padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
     justify-content: space-around;
     gap: 4px;
@@ -555,7 +652,7 @@ input[type=file]::file-selector-button {
   }
   nav button { flex: 1; padding: 8px 4px; font-size: 12px; border-radius: 8px; }
   main { margin: 18px auto 92px; padding: 0 14px; }
-  .card, .home-banner { padding: 20px 16px; }
+  .card, .home-banner, .surface-box { padding: 20px 16px; }
   .row-actions { grid-template-columns: 1fr; }
   .history-item { flex-direction: column; }
 }
@@ -563,7 +660,7 @@ input[type=file]::file-selector-button {
 </head>
 <body>
 
-<!-- FRONT WEBSITE / LANDING SCREEN -->
+<!-- FRONT WEBSITE / FULL HOME SCREEN -->
 <section id="landing">
   <div class="landing-nav">
     <button type="button" class="brand-home-btn" id="landingIconHome" aria-label="Kavach AI Home">
@@ -575,26 +672,55 @@ input[type=file]::file-selector-button {
     </div>
   </div>
 
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span><strong class="t-red">[BLOCKED]</strong> Fake KYC portal spoofing bank login</span>
+      <span><strong class="t-amber">[FLAGGED]</strong> UPI collect request disguised as refund</span>
+      <span><strong class="t-red">[BLOCKED]</strong> Utility disconnection SMS with APK link</span>
+      <span><strong class="t-cyan">[VERIFIED]</strong> Multilingual audio advisory engine active</span>
+      <span><strong class="t-red">[BLOCKED]</strong> Fake KYC portal spoofing bank login</span>
+      <span><strong class="t-amber">[FLAGGED]</strong> UPI collect request disguised as refund</span>
+      <span><strong class="t-red">[BLOCKED]</strong> Utility disconnection SMS with APK link</span>
+      <span><strong class="t-cyan">[VERIFIED]</strong> Multilingual audio advisory engine active</span>
+    </div>
+  </div>
+
   <div class="hero">
     <div class="hero-inner">
       <div>
         <div class="badge-pill">Threat &amp; Phishing Verification</div>
         <h1>Kavach AI</h1>
         <h2>Stop. Check. Then pay.</h2>
-        <p>Analyze suspicious SMS alerts, UPI requests, phishing links, and payment screenshots with structured risk signals and voice summaries.</p>
+        <p>Real-time scam triage for SMS alerts, UPI requests, spoofed domains, and payment screenshots—paired with voice briefings in English, Kannada, Hindi, and Tamil.</p>
         <div class="hero-cta">
           <button type="button" class="btn-lg" id="heroSignup">Create account</button>
           <button type="button" class="ghost btn-lg" id="heroLogin">Log in</button>
         </div>
-        <div class="lang-tags">
-          <span>English</span><span>ಕನ್ನಡ</span><span>हिन्दी</span><span>தமிழ்</span>
+        <div class="kpi-row">
+          <div class="kpi"><strong>4 Languages</strong><span>EN · KN · HI · TA</span></div>
+          <div class="kpi"><strong>Text + Vision</strong><span>URLs &amp; Screenshots</span></div>
+          <div class="kpi"><strong>1930 Ready</strong><span>Cybercrime guidance</span></div>
         </div>
       </div>
 
       <div class="console-card" aria-hidden="true">
+        <div class="scan-beam"></div>
         <div class="console-top">
-          <span>SCAN TELEMETRY</span>
-          <span class="dot-live">● ENGINE READY</span>
+          <span>LIVE THREAT RADAR</span>
+          <span style="color:#38bdf8">● ACTIVE</span>
+        </div>
+        <div class="radar-box">
+          <div class="radar-disc"><div class="radar-sweep"></div></div>
+          <div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Domain Spoof Score</span><strong>94%</strong></div>
+              <div class="meter-bar"><div class="meter-fill" style="width:94%"></div></div>
+            </div>
+            <div class="meter-row">
+              <div class="meter-label"><span>Coercion / OTP Signal</span><strong>88%</strong></div>
+              <div class="meter-bar"><div class="meter-fill" style="width:88%"></div></div>
+            </div>
+          </div>
         </div>
         <div class="sample-msg">"Account suspended. Verify KYC at http://sbi-kyc.example.com and share OTP."</div>
         <div class="verdict-row">
@@ -605,26 +731,50 @@ input[type=file]::file-selector-button {
     </div>
   </div>
 
-  <div class="features-strip">
-    <div class="feat-card">
-      <span class="kicker">01 / Text &amp; URLs</span>
-      <h3>Message Triage</h3>
-      <p>Detect impersonation, spoofed domains, and social-engineering pressure before acting.</p>
+  <div class="section-wrap">
+    <div class="features-strip">
+      <div class="feat-card">
+        <span class="kicker">01 / Text &amp; URLs</span>
+        <h3>Message Triage</h3>
+        <p>Flags lookalike domains, urgency hooks, and advance-fee lures before you click.</p>
+      </div>
+      <div class="feat-card">
+        <span class="kicker">02 / Vision</span>
+        <h3>Screenshot Analysis</h3>
+        <p>Inspects PNG, JPG, and WebP captures of chat threads, QR prompts, and bills.</p>
+      </div>
+      <div class="feat-card">
+        <span class="kicker">03 / Multilingual</span>
+        <h3>Voice Briefings</h3>
+        <p>Plays spoken verdicts so family members can understand risks immediately.</p>
+      </div>
     </div>
-    <div class="feat-card">
-      <span class="kicker">02 / Vision</span>
-      <h3>Screenshot Analysis</h3>
-      <p>Upload PNG, JPG, or WebP captures of chats, QR prompts, or billing notices.</p>
-    </div>
-    <div class="feat-card">
-      <span class="kicker">03 / Multilingual</span>
-      <h3>Audio Briefings</h3>
-      <p>Play spoken risk summaries in English, Kannada, Hindi, or Tamil.</p>
+
+    <div class="landing-split">
+      <div class="surface-box">
+        <span class="kicker">Active Threat Vectors</span>
+        <h3>What Kavach AI catches daily</h3>
+        <div class="vector-list">
+          <div class="vector-item"><span><strong>KYC &amp; Bank Impersonation</strong> — Fake account-freeze SMS</span><span class="sev sev-hi">High</span></div>
+          <div class="vector-item"><span><strong>Reverse UPI Traps</strong> — PIN requested to "receive" funds</span><span class="sev sev-hi">High</span></div>
+          <div class="vector-item"><span><strong>Utility Blackout Alerts</strong> — Power/gas cut threats</span><span class="sev sev-md">Medium</span></div>
+          <div class="vector-item"><span><strong>Parcel &amp; Customs Fees</strong> — Shortened tracking links</span><span class="sev sev-md">Medium</span></div>
+        </div>
+      </div>
+      <div class="surface-box">
+        <span class="kicker">Response Protocol</span>
+        <h3>3-step verification flow</h3>
+        <div class="vector-list">
+          <div class="vector-item"><span><strong>1. Capture</strong> — Paste text or upload screenshot</span><span class="sev" style="background:#0284c7">Step 1</span></div>
+          <div class="vector-item"><span><strong>2. Score</strong> — Review risk reasons &amp; audio</span><span class="sev" style="background:#0284c7">Step 2</span></div>
+          <div class="vector-item"><span><strong>3. Escalate</strong> — Use official app or 1930</span><span class="sev" style="background:#0f766e">Step 3</span></div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- AUTH MODAL (LOGIN / SIGN UP) -->
+<!-- AUTH MODAL -->
 <div class="modal-backdrop" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
   <div class="box">
     <div class="box-top">
@@ -642,7 +792,7 @@ input[type=file]::file-selector-button {
   </div>
 </div>
 
-<!-- MAIN APP VIEW -->
+<!-- LOGGED-IN APP SHELL -->
 <div id="app" hidden>
   <header class="app-header">
     <button type="button" class="brand-home-btn" id="appIconHome" title="Return to Home">
@@ -658,32 +808,57 @@ input[type=file]::file-selector-button {
   </header>
 
   <main>
-    <!-- HOME -->
+    <!-- PACKED HOME DASHBOARD -->
     <section id="home">
       <div class="home-banner">
         <div>
+          <span class="badge-pill" style="margin-bottom:10px">Command Overview</span>
           <h1>Session active: <span id="homeUser">user</span></h1>
-          <p>Select the Kavach AI mark in the header anytime to return to this overview.</p>
+          <p>Click the Kavach AI shield icon anytime to return here. Run message or screenshot checks below.</p>
         </div>
         <button type="button" class="btn-lg" id="homeStartScan">Launch scanner</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Scans</span><strong id="statTotal">0</strong></div>
+        <div class="stat-card"><span>High Risk Caught</span><strong id="statHigh" style="color:#dc2626">0</strong></div>
+        <div class="stat-card"><span>Safe Verified</span><strong id="statSafe" style="color:#059669">0</strong></div>
+        <div class="stat-card"><span>Helpline</span><strong style="color:#0284c7">1930</strong></div>
       </div>
 
       <div class="quick-grid">
         <button type="button" class="quick-tile" data-jump="scan">
           <span class="kicker">Analyzer</span>
           <h3>Scan Message or Image</h3>
-          <p>Inspect SMS text, URLs, or screenshots for fraud indicators.</p>
+          <p>Inspect SMS text, URLs, or screenshots.</p>
         </button>
         <button type="button" class="quick-tile" data-jump="history">
           <span class="kicker">Audit Log</span>
           <h3>Recent Checks</h3>
-          <p>Review timestamps and verdicts from your last 20 scans.</p>
+          <p>Review verdicts and timestamps.</p>
         </button>
         <button type="button" class="quick-tile" data-jump="tips">
           <span class="kicker">Controls</span>
           <h3>Security Advisories</h3>
-          <p>UPI, OTP, domain-verification, and reporting protocols.</p>
+          <p>UPI, OTP, and reporting rules.</p>
         </button>
+      </div>
+
+      <div class="home-workspace">
+        <div class="card" style="margin-bottom:0">
+          <span class="kicker">Recent Activity</span>
+          <h2>Latest scan log</h2>
+          <div id="homeRecent"></div>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <span class="kicker">Watchlist</span>
+          <h2>High-frequency lures</h2>
+          <div class="vector-list">
+            <div class="vector-item"><span>Fake bank KYC SMS</span><span class="sev sev-hi">High</span></div>
+            <div class="vector-item"><span>UPI PIN collect traps</span><span class="sev sev-hi">High</span></div>
+            <div class="vector-item"><span>Disconnection threats</span><span class="sev sev-md">Medium</span></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -751,26 +926,10 @@ input[type=file]::file-selector-button {
       <h2>Security advisories</h2>
       <p class="card-sub">Baseline controls against payment and credential scams.</p>
       <div class="tips-grid">
-        <div class="tip-box">
-          <span class="kicker">Authentication</span>
-          <h4>Protect OTP &amp; UPI PIN</h4>
-          <p>Never share OTPs or PINs; legitimate institutions do not request them over chat or calls.</p>
-        </div>
-        <div class="tip-box">
-          <span class="kicker">Payments</span>
-          <h4>Inbound funds need no PIN</h4>
-          <p>Entering a UPI PIN or approving a collect request authorizes an outgoing debit.</p>
-        </div>
-        <div class="tip-box">
-          <span class="kicker">Domains</span>
-          <h4>Avoid embedded links</h4>
-          <p>Navigate directly to official banking apps or bookmarked domains.</p>
-        </div>
-        <div class="tip-box">
-          <span class="kicker">Incident Response</span>
-          <h4>Report immediately</h4>
-          <p>Log cyber fraud at <strong>cybercrime.gov.in</strong> or call helpline <strong>1930</strong>.</p>
-        </div>
+        <div class="tip-box"><span class="kicker">Authentication</span><h4>Protect OTP &amp; UPI PIN</h4><p>Never share OTPs or PINs; banks do not ask for them over chat or calls.</p></div>
+        <div class="tip-box"><span class="kicker">Payments</span><h4>Inbound funds need no PIN</h4><p>Entering a UPI PIN or approving a collect prompt authorizes an outgoing debit.</p></div>
+        <div class="tip-box"><span class="kicker">Domains</span><h4>Avoid embedded links</h4><p>Open official banking apps or bookmarked domains directly.</p></div>
+        <div class="tip-box"><span class="kicker">Incident Response</span><h4>Report immediately</h4><p>Log fraud at <strong>cybercrime.gov.in</strong> or call <strong>1930</strong>.</p></div>
       </div>
     </section>
 
@@ -778,7 +937,7 @@ input[type=file]::file-selector-button {
     <section id="profile" class="card profile-card" hidden>
       <div class="avatar" id="avatar">U</div>
       <h2 id="who">Profile</h2>
-      <p class="card-sub">Local browser credentials and scan logs only. No cloud session state.</p>
+      <p class="card-sub">Local browser credentials and scan logs only.</p>
       <button type="button" class="danger" id="out">Log out</button>
     </section>
   </main>
@@ -788,36 +947,22 @@ input[type=file]::file-selector-button {
 const $ = id => document.getElementById(id);
 const memStorage = {};
 const load = (k, d) => {
-  try {
-    const raw = localStorage.getItem(k);
-    return raw !== null ? JSON.parse(raw) : d;
-  } catch {
-    return k in memStorage ? memStorage[k] : d;
-  }
+  try { const raw = localStorage.getItem(k); return raw !== null ? JSON.parse(raw) : d; }
+  catch { return k in memStorage ? memStorage[k] : d; }
 };
-const save = (k, v) => {
-  memStorage[k] = v;
-  try { localStorage.setItem(k, JSON.stringify(v)); } catch {}
-};
+const save = (k, v) => { memStorage[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
 
 let signup = false, me = null, summary = '';
 
 function setAuthMode(isSignup) {
   signup = isSignup;
   $('authTitle').textContent = $('authBtn').textContent = signup ? 'Sign up' : 'Log in';
-  $('authSub').textContent = signup
-    ? 'Create a local account to save your scan history.'
-    : 'Sign in to run checks and store your local scan history.';
+  $('authSub').textContent = signup ? 'Create a local account to save your scan history.' : 'Sign in to run checks and store your local scan history.';
   $('swap').textContent = signup ? 'Already have an account? Log in' : 'Need an account? Sign up';
   $('pass').autocomplete = signup ? 'new-password' : 'current-password';
   $('authMsg').textContent = '';
 }
-
-function openAuth(isSignup) {
-  setAuthMode(isSignup);
-  $('authModal').hidden = false;
-  $('user').focus();
-}
+function openAuth(isSignup) { setAuthMode(isSignup); $('authModal').hidden = false; $('user').focus(); }
 
 $('openLogin').onclick = () => openAuth(false);
 $('heroLogin').onclick = () => openAuth(false);
@@ -826,11 +971,7 @@ $('heroSignup').onclick = () => openAuth(true);
 $('closeAuth').onclick = () => { $('authModal').hidden = true; };
 $('authModal').onclick = e => { if (e.target === $('authModal')) $('authModal').hidden = true; };
 $('swap').onclick = () => setAuthMode(!signup);
-
-$('landingIconHome').onclick = () => {
-  $('authModal').hidden = true;
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
+$('landingIconHome').onclick = () => { $('authModal').hidden = true; window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
 async function hash(s) {
   if (window.crypto && crypto.subtle && window.isSecureContext) {
@@ -854,29 +995,48 @@ $('authBtn').onclick = async () => {
     if (signup) {
       if (users[u]) return $('authMsg').textContent = 'That username is already taken.';
       users[u] = h; save('users', users);
-    } else if (users[u] !== h) {
-      return $('authMsg').textContent = 'Wrong username or password.';
-    }
+    } else if (users[u] !== h) return $('authMsg').textContent = 'Wrong username or password.';
     me = u; $('pass').value = ''; $('authMsg').textContent = '';
-    $('authModal').hidden = true;
-    $('landing').hidden = true;
-    $('app').hidden = false;
-    $('who').textContent = u;
-    $('homeUser').textContent = u;
-    $('avatar').textContent = u.charAt(0).toUpperCase();
+    $('authModal').hidden = true; $('landing').hidden = true; $('app').hidden = false;
+    $('who').textContent = u; $('homeUser').textContent = u; $('avatar').textContent = u.charAt(0).toUpperCase();
     show('home');
   } catch (err) {
     $('authMsg').textContent = 'Login failed on this browser: ' + (err && err.message ? err.message : 'storage/crypto blocked');
   }
 };
-
 $('pass').onkeydown = e => { if (e.key === 'Enter') $('authBtn').click(); };
 $('out').onclick = () => location.reload();
+
+function renderHistoryList(targetId, items, limit) {
+  const slice = limit ? items.slice(0, limit) : items;
+  if (!slice.length) {
+    $(targetId).innerHTML = '<p style="color:var(--muted)">No checks recorded yet.</p>';
+    return;
+  }
+  $(targetId).replaceChildren(...slice.map(i => {
+    const wrap = document.createElement('div');
+    wrap.className = 'history-item';
+    const cls = i.level === 'Safe' ? 'risk-safe' : i.level === 'High Risk' ? 'risk-high' : 'risk-mid';
+    wrap.innerHTML = `<div><div class="meta">${i.time}</div><div class="txt"></div></div><span class="risk-pill ${cls}"></span>`;
+    wrap.querySelector('.txt').textContent = i.text;
+    wrap.querySelector('.risk-pill').textContent = i.level;
+    return wrap;
+  }));
+}
+
+function syncHomeStats() {
+  const items = load('history:' + me, []);
+  $('statTotal').textContent = items.length;
+  $('statHigh').textContent = items.filter(i => i.level === 'High Risk').length;
+  $('statSafe').textContent = items.filter(i => i.level === 'Safe').length;
+  renderHistoryList('homeRecent', items, 4);
+}
 
 function show(v) {
   ['home', 'scan', 'history', 'tips', 'profile'].forEach(id => $(id).hidden = id !== v);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
-  if (v === 'history') drawHistory();
+  if (v === 'home') syncHomeStats();
+  if (v === 'history') renderHistoryList('list', load('history:' + me, []));
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -884,29 +1044,7 @@ $('appIconHome').onclick = () => show('home');
 $('homeStartScan').onclick = () => show('scan');
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => show(b.dataset.v));
 document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => show(b.dataset.jump));
-
-function drawHistory() {
-  const items = load('history:' + me, []);
-  if (!items.length) {
-    $('list').innerHTML = '<p style="color:var(--muted)">No checks recorded yet.</p>';
-    return;
-  }
-  $('list').replaceChildren(...items.map(i => {
-    const wrap = document.createElement('div');
-    wrap.className = 'history-item';
-    const cls = i.level === 'Safe' ? 'risk-safe' : i.level === 'High Risk' ? 'risk-high' : 'risk-mid';
-    wrap.innerHTML = `
-      <div>
-        <div class="meta">${i.time}</div>
-        <div class="txt"></div>
-      </div>
-      <span class="risk-pill ${cls}"></span>`;
-    wrap.querySelector('.txt').textContent = i.text;
-    wrap.querySelector('.risk-pill').textContent = i.level;
-    return wrap;
-  }));
-}
-$('wipe').onclick = () => { save('history:' + me, []); drawHistory(); };
+$('wipe').onclick = () => { save('history:' + me, []); renderHistoryList('list', []); syncHomeStats(); };
 
 Object.entries({
   'Utility disconnect': 'Your electricity will face disconnection tonight. Pay now at http://bill-pay.example.com',
@@ -924,6 +1062,7 @@ function reset() {
   $('text').value = $('file').value = $('scanMsg').textContent = '';
   $('preview').hidden = $('result').hidden = true;
   $('placeholder').hidden = false;
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
 }
 $('clear').onclick = reset;
 
@@ -938,11 +1077,88 @@ $('file').onchange = () => {
   $('preview').src = URL.createObjectURL(f); $('preview').hidden = false;
 };
 
+/* ============ OFFLINE DEMO HEURISTIC FALLBACK ============ */
+function localHeuristicAnalyze(rawText, file) {
+  const text = (rawText || '').trim();
+  const lower = text.toLowerCase();
+  const reasons = [];
+  let score = 0;
+
+  const officialDomains = [
+    'onlinesbi.sbi',
+    'sbi.co.in',
+    'rbi.org.in',
+    'npci.org.in',
+    'cybercrime.gov.in',
+    'uidai.gov.in',
+    'incometax.gov.in'
+  ];
+
+  const hasOfficialDomain = officialDomains.some(d => lower.includes(d));
+  const urls = lower.match(/https?:\/\/[^\s]+/g) || [];
+  const hasNonHttps = urls.some(u => u.startsWith('http://'));
+  const hasSuspiciousUrl = urls.some(u => !officialDomains.some(d => u.includes(d)));
+
+  if (/\b(otp|upi\s*pin|mpin|cvv|password|pin)\b/.test(lower)) {
+    score += 3;
+    reasons.push('Requests sensitive authentication credentials (OTP, PIN, or CVV).');
+  }
+  if (/\b(kyc|account\s*(blocked|suspended|freeze)|disconnection|disconnect\s*tonight|urgent|immediately|verify\s*now)\b/.test(lower)) {
+    score += 2;
+    reasons.push('Uses urgency, account-freeze, or disconnection pressure.');
+  }
+  if (/\b(lottery|won|prize|claim|refund|cashback|send\s*rs|pay\s*₹|pay\s*rs|collect\s*request)\b/.test(lower)) {
+    score += 2;
+    reasons.push('Matches advance-fee, prize, or payment-reversal lure patterns.');
+  }
+  if (hasNonHttps || hasSuspiciousUrl) {
+    score += 2;
+    reasons.push(hasNonHttps
+      ? 'Contains an unencrypted http:// link instead of HTTPS.'
+      : 'Contains an external or unverified link domain.');
+  }
+
+  if (file && !text) {
+    return {
+      risk_level: 'Suspicious',
+      reasons: [
+        'Offline demo fallback: image OCR and vision checks require the live backend.',
+        'Verify sender identity, URLs, and UPI collect prompts inside your official app before paying.'
+      ],
+      spoken_summary: 'Offline demo heuristic: screenshot could not reach the server. Treat as suspicious until verified.'
+    };
+  }
+
+  if (hasOfficialDomain && score === 0) {
+    return {
+      risk_level: 'Safe',
+      reasons: [
+        'Offline demo fallback: matches a known official domain with no lure keywords.',
+        'Confirm TLS certificate and exact spelling before entering credentials.'
+      ],
+      spoken_summary: 'Offline demo heuristic: this link appears to match an official domain.'
+    };
+  }
+
+  if (!reasons.length) {
+    reasons.push('Offline demo fallback: no high-confidence scam keywords detected in text.');
+  }
+
+  const risk_level = score >= 3 ? 'High Risk' : score >= 1 ? 'Suspicious' : 'Safe';
+  return {
+    risk_level,
+    reasons,
+    spoken_summary: `Offline demo heuristic verdict: ${risk_level}. ${reasons[0]}`
+  };
+}
+
 $('go').onclick = async () => {
   const f = $('file').files[0], text = $('text').value.trim(), language = $('lang').value;
   $('result').hidden = true; $('placeholder').hidden = false; $('scanMsg').textContent = '';
   if (!f && !text) return $('scanMsg').textContent = 'Paste a message or choose a screenshot first.';
   $('go').disabled = true; $('go').textContent = 'Analyzing...';
+
+  let d, usedFallback = false;
   try {
     let res;
     if (f) {
@@ -955,34 +1171,96 @@ $('go').onclick = async () => {
         body: JSON.stringify({ message: text, language })
       });
     }
-    if (!res.ok) throw new Error();
-    const d = await res.json();
-    $('level').textContent = d.risk_level;
-    $('result').style.setProperty('--c', d.risk_level === 'Safe' ? 'var(--green)' : d.risk_level === 'High Risk' ? 'var(--red)' : 'var(--amber)');
-    $('reasons').replaceChildren(...d.reasons.map(r => Object.assign(document.createElement('li'), { textContent: r })));
-    $('summary').textContent = summary = d.spoken_summary;
-    $('placeholder').hidden = true;
-    $('result').hidden = false;
-    const items = load('history:' + me, []);
-    items.unshift({ time: new Date().toLocaleString(), level: d.risk_level, text: f ? 'Screenshot upload' : text.slice(0, 75) });
-    save('history:' + me, items.slice(0, 20));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    d = await res.json();
   } catch {
-    $('scanMsg').textContent = 'Could not check this. Make sure the server is running and you are online.';
+    usedFallback = true;
+    d = localHeuristicAnalyze(text, f);
+    $('scanMsg').textContent = 'Backend unreachable — showing clearly labeled Offline Demo Heuristic result.';
   }
+
+  const badge = $('result').querySelector('.result-badge');
+  if (badge) badge.textContent = usedFallback ? 'Offline Demo Heuristic' : 'Risk Assessment';
+
+  $('level').textContent = d.risk_level;
+  $('result').style.setProperty('--c', d.risk_level === 'Safe' ? 'var(--green)' : d.risk_level === 'High Risk' ? 'var(--red)' : 'var(--amber)');
+  const reasonItems = (d.reasons || []).map(r => Object.assign(document.createElement('li'), { textContent: r }));
+  if (usedFallback) {
+    reasonItems.unshift(Object.assign(document.createElement('li'), {
+      textContent: 'Fallback notice: generated locally in the browser because /analyze or /analyze-image failed.'
+    }));
+  }
+  $('reasons').replaceChildren(...reasonItems);
+  $('summary').textContent = summary = d.spoken_summary;
+  $('placeholder').hidden = true; $('result').hidden = false;
+
+  const items = load('history:' + me, []);
+  const labelText = f ? 'Screenshot upload' : text.slice(0, 75);
+  items.unshift({
+    time: new Date().toLocaleString(),
+    level: d.risk_level,
+    text: usedFallback ? `[Demo] ${labelText}` : labelText
+  });
+  save('history:' + me, items.slice(0, 20));
+  syncHomeStats();
+
   $('go').disabled = false; $('go').textContent = 'Verify now';
 };
 
+/* ============ AUDIO BRIEFING + SPEECHSYNTHESIS FALLBACK ============ */
+const LANG_LOCALE = {
+  English: 'en-IN',
+  Kannada: 'kn-IN',
+  Hindi: 'hi-IN',
+  Tamil: 'ta-IN'
+};
+
+function speakWithBrowserFallback(text, language) {
+  return new Promise((resolve, reject) => {
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      return reject(new Error('speechSynthesis unsupported'));
+    }
+    const utterance = new SpeechSynthesisUtterance(text);
+    const locale = LANG_LOCALE[language] || 'en-IN';
+    const prefix = locale.split('-')[0];
+    utterance.lang = locale;
+
+    const voices = synth.getVoices ? synth.getVoices() : [];
+    const match = voices.find(v => v.lang === locale) || voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix));
+    if (match) utterance.voice = match;
+
+    utterance.onend = () => resolve();
+    utterance.onerror = e => reject(e.error || new Error('speechSynthesis error'));
+
+    synth.cancel();
+    synth.speak(utterance);
+  });
+}
+
 $('speak').onclick = async () => {
+  const textToSpeak = (summary || $('summary').textContent || '').trim();
+  const language = $('lang').value;
+  if (!textToSpeak) {
+    $('scanMsg').textContent = 'Run a scan first to generate a voice summary.';
+    return;
+  }
+  $('scanMsg').textContent = '';
   try {
     const res = await fetch('/speak', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: summary, language: $('lang').value })
+      body: JSON.stringify({ text: textToSpeak, language })
     });
-    if (!res.ok) throw new Error();
+    if (!res.ok) throw new Error('HTTP ' + res.status);
     await new Audio(URL.createObjectURL(await res.blob())).play();
   } catch {
-    $('scanMsg').textContent = 'Voice alert is unavailable right now.';
+    try {
+      await speakWithBrowserFallback(textToSpeak, language);
+      $('scanMsg').textContent = 'Server voice unavailable — playing offline browser speechSynthesis fallback.';
+    } catch {
+      $('scanMsg').textContent = 'Voice alert is unavailable right now (server and browser TTS both unavailable).';
+    }
   }
 };
 </script>
