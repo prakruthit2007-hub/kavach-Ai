@@ -448,21 +448,56 @@ nav button.on { background: rgba(56, 189, 248, 0.16); color: #fff; border-color:
 
 main { max-width: 1180px; margin: 26px auto 68px; padding: 0 24px; }
 
-.home-banner {
-  position: relative; overflow: hidden;
+/* Split Command Home Layout */
+.home-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line-dark);
+  color: #fff;
   background:
-    radial-gradient(circle at 90% 20%, rgba(14, 165, 233, 0.26), transparent 45%),
+    radial-gradient(circle at 92% 20%, rgba(14, 165, 233, 0.25), transparent 48%),
     var(--bg-shield-svg),
     linear-gradient(135deg, #070d19 0%, #101f38 100%);
-  color: #fff; border: 1px solid var(--line-dark); border-radius: var(--radius-lg);
-  padding: 30px; margin-bottom: 20px;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
 }
-.home-banner > * { position: relative; z-index: 1; }
-.home-banner h1 { font-size: clamp(28px, 3.8vw, 38px); color: #fff; }
-.home-banner p { margin: 6px 0 0; color: #94a3b8; max-width: 580px; }
+.home-topbar h1 { font-size: clamp(22px, 3vw, 30px); color: #fff; margin: 2px 0 0; }
+.home-meta { font-size: 12.5px; color: #94a3b8; letter-spacing: 0.05em; }
 
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.home-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.triage-rail { display: grid; gap: 12px; }
+.rail-btn {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: var(--bg-scanner-svg), var(--surface);
+  color: var(--ink);
+}
+.rail-btn::after { display: none; }
+.rail-btn:hover:not(:disabled) { border-color: var(--cyan); background: var(--surface); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06); }
+.rail-btn strong { font-family: 'Space Grotesk', sans-serif; font-size: 16px; }
+.rail-btn span { font-size: 13px; color: var(--muted); font-weight: 400; }
+
+.home-main { display: grid; gap: 18px; }
+.home-split-cards { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 18px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
 .stat-card {
   background:
     radial-gradient(circle at 100% 100%, rgba(14, 165, 233, 0.08), transparent 60%),
@@ -472,22 +507,6 @@ main { max-width: 1180px; margin: 26px auto 68px; padding: 0 24px; }
 }
 .stat-card span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); display: block; }
 .stat-card strong { font: 700 28px 'Space Grotesk', sans-serif; color: var(--ink); margin-top: 4px; display: block; }
-
-.home-workspace { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px; align-items: start; }
-
-.quick-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px; }
-.quick-tile {
-  background:
-    var(--bg-scanner-svg),
-    var(--surface);
-  color: var(--ink); border: 1px solid var(--line); border-radius: 16px;
-  padding: 18px; text-align: left; display: block; width: 100%;
-  transition: transform 0.18s ease, border-color 0.18s ease;
-}
-.quick-tile::after { display: none; }
-.quick-tile:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--cyan); background: var(--surface); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06); }
-.quick-tile h3 { font-size: 18px; margin-bottom: 4px; }
-.quick-tile p { margin: 0; color: var(--muted); font-size: 13.5px; font-weight: 400; }
 
 .scan-grid { display: grid; grid-template-columns: 1.25fr 0.9fr; gap: 24px; align-items: start; }
 
@@ -593,8 +612,7 @@ input[type=file]::file-selector-button { font: 600 13px 'Inter', sans-serif; bac
 
 @media (max-width: 1020px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  .quick-grid { grid-template-columns: 1fr; }
-  .home-workspace, .landing-split, .hero-inner, .scan-grid { grid-template-columns: 1fr; }
+  .home-layout, .home-split-cards, .landing-split, .hero-inner, .scan-grid { grid-template-columns: 1fr; }
   .result { position: static; }
 }
 
@@ -609,7 +627,7 @@ input[type=file]::file-selector-button { font: 600 13px 'Inter', sans-serif; bac
   }
   nav button { flex: 1; padding: 8px 4px; font-size: 12px; border-radius: 8px; }
   main { margin: 18px auto 92px; padding: 0 14px; }
-  .card, .home-banner, .surface-box { padding: 20px 16px; }
+  .card, .home-topbar, .surface-box { padding: 20px 16px; }
   .row-actions { grid-template-columns: 1fr; }
   .history-item { flex-direction: column; }
 }
@@ -765,55 +783,63 @@ input[type=file]::file-selector-button { font: 600 13px 'Inter', sans-serif; bac
   </header>
 
   <main>
-    <!-- PACKED HOME DASHBOARD -->
+    <!-- SPLIT COMMAND HOME DASHBOARD -->
     <section id="home">
-      <div class="home-banner">
+      <div class="home-topbar">
         <div>
-          <span class="badge-pill" style="margin-bottom:10px">Command Overview</span>
-          <h1>Session active: <span id="homeUser">user</span></h1>
-          <p>Click the Kavach AI shield icon anytime to return here. Run message or screenshot checks below.</p>
+          <div class="home-meta">COMMAND OVERVIEW · SHIELD NAV ACTIVE</div>
+          <h1>Analyst: <span id="homeUser">user</span></h1>
         </div>
         <button type="button" class="btn-lg" id="homeStartScan">Launch scanner</button>
       </div>
 
-      <div class="stats-grid">
-        <div class="stat-card"><span>Total Scans</span><strong id="statTotal">0</strong></div>
-        <div class="stat-card"><span>High Risk Caught</span><strong id="statHigh" style="color:#dc2626">0</strong></div>
-        <div class="stat-card"><span>Safe Verified</span><strong id="statSafe" style="color:#059669">0</strong></div>
-        <div class="stat-card"><span>Helpline</span><strong style="color:#0284c7">1930</strong></div>
-      </div>
+      <div class="home-layout">
+        <aside class="triage-rail" aria-label="Quick actions">
+          <button type="button" class="rail-btn" data-jump="scan">
+            <span class="kicker">01 / Analyzer</span>
+            <strong>Scan Message or Screenshot</strong>
+            <span>Check SMS, URLs, or payment captures</span>
+          </button>
+          <button type="button" class="rail-btn" data-jump="history">
+            <span class="kicker">02 / Audit Log</span>
+            <strong>Review Scan History</strong>
+            <span>Inspect prior verdicts and [Demo] tags</span>
+          </button>
+          <button type="button" class="rail-btn" data-jump="tips">
+            <span class="kicker">03 / Controls</span>
+            <strong>Security Advisories</strong>
+            <span>UPI, APK, screen-share &amp; 1930 rules</span>
+          </button>
+          <div class="card" style="margin-bottom:0; padding:16px 18px;">
+            <span class="kicker">Emergency Desk</span>
+            <h3 style="font-size:16px">Fraud occurred?</h3>
+            <p style="margin:0; font-size:13.5px; color:var(--muted)">Call <strong>1930</strong> or file at <strong>cybercrime.gov.in</strong> and freeze your card/UPI.</p>
+          </div>
+        </aside>
 
-      <div class="quick-grid">
-        <button type="button" class="quick-tile" data-jump="scan">
-          <span class="kicker">Analyzer</span>
-          <h3>Scan Message or Image</h3>
-          <p>Inspect SMS text, URLs, or screenshots.</p>
-        </button>
-        <button type="button" class="quick-tile" data-jump="history">
-          <span class="kicker">Audit Log</span>
-          <h3>Recent Checks</h3>
-          <p>Review verdicts and timestamps.</p>
-        </button>
-        <button type="button" class="quick-tile" data-jump="tips">
-          <span class="kicker">Controls</span>
-          <h3>Security Advisories</h3>
-          <p>UPI, OTP, and reporting rules.</p>
-        </button>
-      </div>
+        <div class="home-main">
+          <div class="stats-grid">
+            <div class="stat-card"><span>Total Scans</span><strong id="statTotal">0</strong></div>
+            <div class="stat-card"><span>High Risk Caught</span><strong id="statHigh" style="color:#dc2626">0</strong></div>
+            <div class="stat-card"><span>Safe Verified</span><strong id="statSafe" style="color:#059669">0</strong></div>
+            <div class="stat-card"><span>Helpline</span><strong style="color:#0284c7">1930</strong></div>
+          </div>
 
-      <div class="home-workspace">
-        <div class="card" style="margin-bottom:0">
-          <span class="kicker">Recent Activity</span>
-          <h2>Latest scan log</h2>
-          <div id="homeRecent"></div>
-        </div>
-        <div class="card" style="margin-bottom:0">
-          <span class="kicker">Watchlist</span>
-          <h2>High-frequency lures</h2>
-          <div class="vector-list">
-            <div class="vector-item"><span>Fake bank KYC SMS</span><span class="sev sev-hi">High</span></div>
-            <div class="vector-item"><span>UPI PIN collect traps</span><span class="sev sev-hi">High</span></div>
-            <div class="vector-item"><span>Disconnection threats</span><span class="sev sev-md">Medium</span></div>
+          <div class="home-split-cards">
+            <div class="card" style="margin-bottom:0">
+              <span class="kicker">Recent Activity</span>
+              <h2>Latest scan log</h2>
+              <div id="homeRecent"></div>
+            </div>
+            <div class="card" style="margin-bottom:0">
+              <span class="kicker">Watchlist</span>
+              <h2>High-frequency lures</h2>
+              <div class="vector-list">
+                <div class="vector-item"><span>Fake bank KYC SMS</span><span class="sev sev-hi">High</span></div>
+                <div class="vector-item"><span>UPI PIN collect traps</span><span class="sev sev-hi">High</span></div>
+                <div class="vector-item"><span>Disconnection threats</span><span class="sev sev-md">Medium</span></div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
