@@ -3,23 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Kavach AI — Stop. Check. Then pay.</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<title>Kavach AI — Cyber Scam Intelligence</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #190b28;
-  --indigo: #4b1d8f;
-  --indigo-dark: #321066;
-  --gold: #ffc21c;
-  --pink: #ff3d7f;
-  --mint: #35e0b5;
-  --paper: #fff7ea;
-  --card: #ffffff;
-  --red: #e01343;
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --ink: #0f172a;
+  --muted: #475569;
+  --navy: #0b1324;
+  --navy-2: #152238;
+  --border: #cbd5e1;
+  --border-dark: #26354d;
+  --accent: #0284c7;
+  --accent-bright: #38bdf8;
+  --teal: #0f766e;
+  --red: #dc2626;
   --amber: #d97706;
-  --green: #008a66;
-  --shadow: 6px 6px 0 var(--ink);
-  --shadow-lg: 10px 10px 0 var(--ink);
+  --green: #15803d;
+  --radius: 14px;
+  --radius-lg: 20px;
 }
 
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -27,36 +31,32 @@
 
 body {
   margin: 0;
-  font: 16px/1.55 'Mukta', system-ui, sans-serif;
+  font: 15.5px/1.6 'Inter', system-ui, -apple-system, sans-serif;
   color: var(--ink);
-  background: var(--paper) radial-gradient(#190b281c 1.6px, transparent 1.6px);
-  background-size: 24px 24px;
+  background: var(--bg);
   min-height: 100vh;
   overflow-x: hidden;
 }
 
 h1, h2, h3, h4 {
-  font-family: 'Baloo 2', system-ui, sans-serif;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
   margin: 0 0 8px;
-  line-height: 1.08;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
 /* ============ FRONT LANDING / HOME SCREEN ============ */
-#landing {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
+#landing { min-height: 100vh; display: flex; flex-direction: column; }
 
 .landing-nav {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
-  padding: 16px 28px;
-  background: var(--ink);
+  padding: 14px 28px;
+  background: var(--navy);
   color: #fff;
-  border-bottom: 5px solid var(--pink);
+  border-bottom: 1px solid var(--border-dark);
   position: sticky;
   top: 0;
   z-index: 40;
@@ -65,176 +65,162 @@ h1, h2, h3, h4 {
 .brand-home-btn {
   background: transparent;
   border: 0;
-  box-shadow: none;
   padding: 0;
-  color: var(--gold);
-  font: 800 28px 'Baloo 2', sans-serif;
+  color: #fff;
+  font: 700 20px 'Space Grotesk', sans-serif;
   display: inline-flex;
   align-items: center;
   gap: 10px;
   cursor: pointer;
 }
-.brand-home-btn:hover:not(:disabled) { transform: none; box-shadow: none; }
-.brand-home-btn:active:not(:disabled) { transform: scale(0.97); box-shadow: none; }
 
 .logo-shield {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  background: var(--gold);
-  color: var(--ink);
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--accent), var(--teal));
+  color: #fff;
   display: grid;
   place-items: center;
-  font-size: 20px;
-  border: 3px solid #fff;
-  box-shadow: 3px 3px 0 var(--pink);
+  font-size: 16px;
+  border: 1px solid rgba(255,255,255,0.2);
 }
 
 .landing-actions { display: flex; gap: 10px; align-items: center; }
 
 .hero {
-  flex: 1;
-  background: linear-gradient(145deg, var(--indigo), var(--indigo-dark));
+  background:
+    radial-gradient(circle at 85% 20%, rgba(2, 132, 199, 0.22), transparent 45%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
   color: #fff;
-  padding: 48px 28px 60px;
-  border-bottom: 6px solid var(--ink);
-  position: relative;
-  overflow: hidden;
+  padding: 64px 28px 84px;
+  border-bottom: 1px solid var(--border-dark);
 }
-.hero::before, .hero::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 4px solid rgba(255,255,255,0.1);
-  pointer-events: none;
-}
-.hero::before { width: 360px; height: 360px; top: -110px; left: -90px; }
-.hero::after { width: 260px; height: 260px; bottom: -70px; right: -50px; border-color: rgba(255,194,28,0.2); }
 
 .hero-inner {
-  max-width: 1080px;
+  max-width: 1120px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
-  gap: 36px;
+  gap: 40px;
   align-items: center;
-  position: relative;
-  z-index: 2;
 }
 
 .badge-pill {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: var(--mint);
-  color: var(--ink);
-  font: 800 13px 'Baloo 2', sans-serif;
+  background: rgba(56, 189, 248, 0.14);
+  color: var(--accent-bright);
+  font: 600 12.5px 'Inter', sans-serif;
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  padding: 5px 14px;
-  border-radius: 99px;
-  border: 3px solid var(--ink);
-  box-shadow: 3px 3px 0 var(--ink);
-  margin-bottom: 16px;
+  letter-spacing: 0.08em;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  margin-bottom: 18px;
 }
 
-.hero h1 {
-  font-size: clamp(50px, 7vw, 84px);
-  color: var(--gold);
-  text-shadow: 5px 5px 0 var(--pink);
-  letter-spacing: -1px;
-}
-.hero h2 { font-size: clamp(24px, 3.4vw, 34px); color: #fff; margin-bottom: 12px; }
-.hero p { font-size: 18px; opacity: 0.94; max-width: 520px; margin: 0 0 22px; }
+.hero h1 { font-size: clamp(40px, 5.5vw, 62px); color: #fff; }
+.hero h2 { font-size: clamp(20px, 2.5vw, 26px); color: #cbd5e1; font-weight: 500; margin-bottom: 14px; }
+.hero p { font-size: 16.5px; color: #94a3b8; max-width: 540px; margin: 0 0 26px; }
 
-.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
-.btn-lg { font-size: 19px; padding: 12px 26px; }
-.btn-pink { background: var(--pink); color: #fff; }
-.btn-gold { background: var(--gold); color: var(--ink); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 24px; }
 
 .lang-tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .lang-tags span {
-  background: rgba(255,255,255,0.14);
-  border: 2px solid rgba(255,255,255,0.35);
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-dark);
+  color: #cbd5e1;
   padding: 4px 12px;
-  border-radius: 99px;
-  font-size: 14px;
-  font-weight: 600;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.phone-wrap { display: flex; justify-content: center; }
-.phone {
-  position: relative;
-  width: 265px;
-  height: 455px;
-  background: #fdfbff;
-  border: 10px solid var(--ink);
-  border-radius: 38px;
-  box-shadow: 14px 14px 0 var(--pink);
-  padding: 50px 14px 20px;
-  color: var(--ink);
-  transform: rotate(3deg);
+/* Telemetry / Threat Preview Card */
+.console-card {
+  background: #0d1626;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
 }
-.phone::before {
-  content: "";
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 84px;
-  height: 18px;
-  border-radius: 20px;
-  background: var(--ink);
-}
-.sms {
-  background: #ece7f6;
-  border: 2px solid var(--ink);
-  border-radius: 16px 16px 16px 4px;
-  padding: 12px;
+.console-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: #94a3b8;
+  padding-bottom: 12px;
   margin-bottom: 14px;
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.35;
+  border-bottom: 1px solid var(--border-dark);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
-.stamp {
-  position: absolute;
-  left: 24px;
-  bottom: 56px;
-  font: 800 50px 'Baloo 2', sans-serif;
-  color: var(--red);
-  border: 6px double var(--red);
+.dot-live { color: #38bdf8; }
+.sample-msg {
+  background: #132036;
+  border: 1px solid #243654;
   border-radius: 12px;
-  padding: 0 18px;
-  background: rgba(255,255,255,0.92);
-  transform: rotate(-13deg);
+  padding: 12px 14px;
+  color: #e2e8f0;
+  font-size: 13.5px;
+  margin-bottom: 12px;
+}
+.verdict-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(220, 38, 38, 0.14);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.verdict-tag {
+  background: var(--red);
+  color: #fff;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
 }
 
 .features-strip {
-  max-width: 1080px;
+  max-width: 1120px;
   width: 100%;
-  margin: -30px auto 44px;
-  padding: 0 20px;
+  margin: -36px auto 48px;
+  padding: 0 24px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
   gap: 18px;
-  position: relative;
-  z-index: 3;
 }
 .feat-card {
-  background: #fff;
-  border: 4px solid var(--ink);
-  border-radius: 22px;
-  padding: 20px;
-  box-shadow: var(--shadow);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
 }
-.feat-card .icon { font-size: 28px; display: block; margin-bottom: 6px; }
+.feat-card .kicker {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 6px;
+  display: block;
+}
+.feat-card p { margin: 0; color: var(--muted); font-size: 14.5px; }
 
 /* ============ AUTH MODAL ============ */
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(25, 11, 40, 0.72);
-  backdrop-filter: blur(4px);
+  background: rgba(11, 19, 36, 0.72);
+  backdrop-filter: blur(5px);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -243,340 +229,335 @@ h1, h2, h3, h4 {
 .box {
   width: 100%;
   max-width: 420px;
-  padding: 30px 28px;
-  background: #fff;
-  border: 4px solid var(--ink);
-  border-radius: 26px;
-  box-shadow: 10px 10px 0 var(--gold);
-  position: relative;
+  padding: 28px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
 }
 .box-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-.close-btn {
-  padding: 4px 12px;
-  font-size: 14px;
-  background: #fff;
-  box-shadow: 2px 2px 0 var(--ink);
-}
-.box .sub { color: #5c4b6e; margin: 0 0 18px; font-size: 15px; }
+.box .sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
 
-/* ============ FORM CONTROLS ============ */
-label { font-weight: 700; font-size: 14.5px; display: block; }
+/* ============ CONTROLS ============ */
+label { font-weight: 600; font-size: 13.5px; color: var(--ink); display: block; }
 input, textarea, select {
   width: 100%;
-  padding: 13px 14px;
+  padding: 11px 13px;
   margin: 6px 0 14px;
-  border: 3px solid var(--ink);
-  border-radius: 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
   font: inherit;
-  background: #fff;
+  background: var(--surface-subtle);
   color: var(--ink);
-  transition: box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
 }
 input:focus, textarea:focus, select:focus {
   outline: none;
-  box-shadow: 5px 5px 0 var(--mint);
-  transform: translate(-1px, -1px);
+  background: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
 }
-textarea { resize: vertical; min-height: 110px; }
+textarea { resize: vertical; min-height: 112px; }
 
 button {
-  font: 800 16px 'Baloo 2', sans-serif;
-  padding: 10px 20px;
-  border: 3px solid var(--ink);
-  border-radius: 99px;
-  background: var(--gold);
-  color: var(--ink);
+  font: 600 14.5px 'Inter', sans-serif;
+  padding: 10px 18px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
   cursor: pointer;
-  box-shadow: 4px 4px 0 var(--ink);
-  transition: transform 0.12s, box-shadow 0.12s, background 0.15s;
+  transition: background 0.15s, transform 0.1s, border-color 0.15s;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
 }
-button:hover:not(:disabled) { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-button:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--ink); }
-button:focus-visible { outline: 4px solid var(--mint); outline-offset: 2px; }
-button.alt { background: #fff; }
-button.danger { background: #ffe4ea; color: var(--red); }
+button:hover:not(:disabled) { background: #0369a1; }
+button:active:not(:disabled) { transform: scale(0.99); }
+button:disabled { opacity: 0.65; cursor: not-allowed; }
 
-#authBtn, #go {
-  width: 100%;
-  font-size: 20px;
-  padding: 13px 20px;
-  background: var(--pink);
+button.ghost {
+  background: rgba(255,255,255,0.08);
   color: #fff;
-  margin-bottom: 12px;
+  border-color: var(--border-dark);
 }
+button.ghost:hover:not(:disabled) { background: rgba(255,255,255,0.14); }
+
+button.secondary {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--border);
+}
+button.secondary:hover:not(:disabled) { background: var(--surface-subtle); }
+
+button.danger {
+  background: #fef2f2;
+  color: var(--red);
+  border-color: #fecaca;
+}
+button.danger:hover:not(:disabled) { background: #fee2e2; }
+
+.btn-lg { padding: 12px 22px; font-size: 15.5px; }
 .full-btn { width: 100%; }
+#authBtn, #go { width: 100%; padding: 12px 20px; font-size: 15.5px; margin-bottom: 10px; }
 
 /* ============ APP SHELL ============ */
 header.app-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--ink);
+  background: var(--navy);
   color: #fff;
   padding: 12px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 5px solid var(--pink);
+  border-bottom: 1px solid var(--border-dark);
 }
 
-nav { display: flex; gap: 10px; }
+nav { display: flex; gap: 6px; }
 nav button {
-  background: #2b1642;
-  color: #fff;
-  border-color: #4f2d73;
-  box-shadow: none;
-  padding: 8px 16px;
-  font-size: 15px;
+  background: transparent;
+  color: #cbd5e1;
+  border: 1px solid transparent;
+  padding: 8px 14px;
+  font-size: 14px;
+  border-radius: 9px;
 }
-nav button:hover:not(:disabled) { background: #3f225f; transform: translateY(-2px); box-shadow: none; }
+nav button:hover:not(:disabled) { background: rgba(255,255,255,0.07); color: #fff; }
 nav button.on {
-  background: var(--gold);
-  color: var(--ink);
-  border-color: var(--gold);
-  box-shadow: 3px 3px 0 var(--pink);
+  background: rgba(56, 189, 248, 0.16);
+  color: #fff;
+  border-color: rgba(56, 189, 248, 0.4);
 }
 
-main {
-  max-width: 1080px;
-  margin: 28px auto 60px;
-  padding: 0 20px;
-}
+main { max-width: 1120px; margin: 28px auto 64px; padding: 0 24px; }
 
 .home-banner {
-  background: linear-gradient(120deg, var(--indigo), var(--indigo-dark));
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
   color: #fff;
-  border: 4px solid var(--ink);
-  border-radius: 26px;
+  border: 1px solid var(--border-dark);
+  border-radius: var(--radius-lg);
   padding: 32px;
-  margin-bottom: 24px;
-  box-shadow: var(--shadow-lg);
+  margin-bottom: 22px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
 }
-.home-banner h1 { font-size: clamp(34px, 5vw, 52px); color: var(--gold); text-shadow: 3px 3px 0 var(--pink); }
-.home-banner p { margin: 6px 0 0; opacity: 0.94; max-width: 540px; }
+.home-banner h1 { font-size: clamp(28px, 4vw, 40px); color: #fff; }
+.home-banner p { margin: 6px 0 0; color: #94a3b8; max-width: 560px; }
 
 .quick-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
 }
 .quick-tile {
-  background: #fff;
-  border: 4px solid var(--ink);
-  border-radius: 22px;
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 22px;
-  box-shadow: var(--shadow);
   text-align: left;
-  width: 100%;
   display: block;
+  width: 100%;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
-.quick-tile .icon { font-size: 30px; display: block; margin-bottom: 8px; }
-.quick-tile h3 { font-size: 22px; margin-bottom: 4px; }
-.quick-tile p { margin: 0; color: #5c4b6e; font-weight: 500; }
+.quick-tile:hover:not(:disabled) { background: var(--surface); border-color: var(--accent); }
+.quick-tile .kicker { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; display: block; margin-bottom: 6px; }
+.quick-tile h3 { font-size: 19px; margin-bottom: 4px; }
+.quick-tile p { margin: 0; color: var(--muted); font-size: 14px; font-weight: 400; }
 
 .scan-grid {
   display: grid;
   grid-template-columns: 1.25fr 0.9fr;
-  gap: 26px;
+  gap: 24px;
   align-items: start;
 }
 
 .card {
-  background: #fff;
-  border: 4px solid var(--ink);
-  border-radius: 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
   padding: 26px;
-  margin-bottom: 24px;
-  box-shadow: var(--shadow-lg);
+  margin-bottom: 22px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
 }
-.card > h2 { font-size: 28px; margin-bottom: 6px; }
-.card-sub { color: #5c4b6e; margin: 0 0 18px; font-size: 15px; }
+.card > h2 { font-size: 23px; margin-bottom: 4px; }
+.card-sub { color: var(--muted); margin: 0 0 18px; font-size: 14.5px; }
 
-.chips-label { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: #5c4b6e; margin-bottom: 6px; }
+.chips-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
-.chips button { font-size: 13.5px; padding: 6px 14px; box-shadow: 2px 2px 0 var(--ink); background: #fff3c7; }
-.chips button:nth-child(even) { background: #d4fbf1; }
+.chips button {
+  font-size: 13px;
+  padding: 6px 12px;
+  background: var(--surface-subtle);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.chips button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: #f0f9ff; }
 
 input[type=file] {
   border-style: dashed;
-  border-color: var(--indigo);
-  background: #f5f0ff;
-  padding: 18px;
+  border-color: #94a3b8;
+  background: var(--surface-subtle);
+  padding: 16px;
   margin: 6px 0 14px;
   cursor: pointer;
 }
 input[type=file]::file-selector-button {
-  font: 800 14px 'Baloo 2', sans-serif;
-  background: var(--indigo);
+  font: 600 13px 'Inter', sans-serif;
+  background: var(--navy);
   color: #fff;
-  border: 2px solid var(--ink);
-  border-radius: 99px;
-  padding: 6px 14px;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px 12px;
   margin-right: 12px;
   cursor: pointer;
 }
 
-.row-actions { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; margin-top: 6px; }
+.row-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; margin-top: 4px; }
 .row-actions #go { margin-bottom: 0; }
-.row-actions #clear { padding: 13px 20px; }
 
 .result {
-  background: var(--c, var(--indigo));
-  color: #fff;
-  border: 4px solid var(--ink);
-  box-shadow: 10px 10px 0 var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--c, var(--navy));
+  border-radius: var(--radius-lg);
+  padding: 26px;
   position: sticky;
-  top: 90px;
+  top: 84px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 .result-badge {
   display: inline-block;
-  background: rgba(0,0,0,0.22);
-  padding: 4px 12px;
-  border-radius: 99px;
-  font: 800 13px 'Baloo 2', sans-serif;
+  background: var(--c, var(--navy));
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.8px;
-  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+  margin-bottom: 10px;
 }
-.result h2 { font-size: clamp(34px, 4vw, 48px); text-transform: uppercase; margin-bottom: 14px; }
+.result h2 { font-size: clamp(28px, 3.5vw, 38px); color: var(--c, var(--ink)); margin-bottom: 14px; }
 
 .result-placeholder {
-  background: #f6efff;
-  border: 4px dashed #9d7dc9;
-  box-shadow: none;
+  background: var(--surface-subtle);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
   text-align: center;
-  padding: 44px 24px;
-  color: #4b3863;
+  padding: 48px 24px;
+  color: var(--muted);
 }
-.result-placeholder .big-icon { font-size: 52px; margin-bottom: 10px; }
 
 #reasons { list-style: none; padding: 0; margin: 0 0 16px; }
 #reasons li {
-  background: #fff;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--c, var(--accent));
+  border-radius: 10px;
+  padding: 10px 13px;
+  margin: 8px 0;
+  font-size: 14.5px;
   color: var(--ink);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  padding: 11px 14px;
-  margin: 10px 0;
-  font-weight: 600;
-  box-shadow: 3px 3px 0 rgba(0,0,0,0.18);
 }
 #summary {
-  background: rgba(255,255,255,0.16);
-  border: 2px solid rgba(255,255,255,0.4);
+  background: #f1f5f9;
+  border: 1px solid var(--border);
   padding: 12px 14px;
-  border-radius: 14px;
-  font-size: 15.5px;
-  margin: 0 0 18px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  color: var(--ink);
+  margin: 0 0 16px;
 }
-#speak { background: #fff; color: var(--ink); width: 100%; }
+#speak { width: 100%; background: var(--navy); color: #fff; }
+#speak:hover:not(:disabled) { background: var(--navy-2); }
 
 .history-item {
-  background: #fff;
-  border: 3px solid var(--ink);
-  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 14px 16px;
-  margin: 12px 0;
+  margin: 10px 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  box-shadow: 4px 4px 0 var(--indigo);
 }
-.history-item .meta { font-size: 13px; color: #5c4b6e; }
-.history-item .txt { font-weight: 600; margin-top: 2px; word-break: break-word; }
+.history-item .meta { font-size: 12.5px; color: var(--muted); }
+.history-item .txt { font-weight: 500; margin-top: 2px; word-break: break-word; }
 .risk-pill {
   flex-shrink: 0;
   padding: 3px 10px;
-  border-radius: 99px;
-  font: 800 12px 'Baloo 2', sans-serif;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
   text-transform: uppercase;
-  border: 2px solid var(--ink);
   color: #fff;
 }
 .risk-safe { background: var(--green); }
 .risk-high { background: var(--red); }
 .risk-mid { background: var(--amber); }
 
-.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 12px; }
-.tip-box { background: #fff7db; border: 3px solid var(--ink); border-radius: 18px; padding: 18px; box-shadow: 4px 4px 0 var(--ink); }
-.tip-box:nth-child(even) { background: #e1fdf5; }
-.tip-box .icon { font-size: 28px; margin-bottom: 6px; display: block; }
-.tip-box h4 { font-size: 19px; margin-bottom: 4px; }
-.tip-box p { margin: 0; font-size: 14.5px; }
+.tips-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 8px; }
+.tip-box {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px;
+}
+.tip-box .kicker { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--teal); display: block; margin-bottom: 6px; }
+.tip-box h4 { font-size: 17px; margin-bottom: 4px; }
+.tip-box p { margin: 0; font-size: 14px; color: var(--muted); }
 
-.profile-card { max-width: 540px; margin: 0 auto; text-align: center; }
+.profile-card { max-width: 520px; margin: 0 auto; text-align: center; }
 .avatar {
-  width: 78px;
-  height: 78px;
+  width: 68px;
+  height: 68px;
   margin: 0 auto 12px;
-  border-radius: 50%;
-  background: var(--gold);
-  border: 4px solid var(--ink);
+  border-radius: 16px;
+  background: var(--navy);
+  color: var(--accent-bright);
+  border: 1px solid var(--border-dark);
   display: grid;
   place-items: center;
-  font: 800 34px 'Baloo 2', sans-serif;
-  box-shadow: 4px 4px 0 var(--pink);
+  font: 700 28px 'Space Grotesk', sans-serif;
 }
 
-#preview { max-width: 100%; max-height: 220px; display: block; border-radius: 14px; border: 3px solid var(--ink); margin: 12px 0; }
-.msg { color: var(--red); font-weight: 700; min-height: 24px; margin-top: 8px; font-size: 14.5px; }
+#preview { max-width: 100%; max-height: 220px; display: block; border-radius: 10px; border: 1px solid var(--border); margin: 12px 0; }
+.msg { color: var(--red); font-weight: 600; min-height: 22px; margin-top: 6px; font-size: 13.5px; }
 
 @media (max-width: 920px) {
   .hero-inner { grid-template-columns: 1fr; }
-  .phone { width: 225px; height: 395px; padding-top: 42px; }
-  .stamp { font-size: 38px; left: 16px; bottom: 44px; }
   .scan-grid { grid-template-columns: 1fr; }
   .result { position: static; }
 }
 
 @media (max-width: 640px) {
   .landing-nav { padding: 12px 16px; }
-  .brand-home-btn { font-size: 22px; }
-  .landing-actions button { padding: 8px 13px; font-size: 14px; }
   header.app-header { padding: 12px 16px; }
   nav {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: var(--ink);
-    border-top: 4px solid var(--pink);
-    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    background: var(--navy);
+    border-top: 1px solid var(--border-dark);
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
     justify-content: space-around;
-    gap: 6px;
+    gap: 4px;
     z-index: 100;
   }
-  nav button { flex: 1; flex-direction: column; gap: 2px; padding: 8px 6px; font-size: 12px; border-radius: 14px; }
-  main { margin: 18px auto 96px; padding: 0 14px; }
-  .card { padding: 20px 16px; border-radius: 22px; box-shadow: 6px 6px 0 var(--indigo); }
+  nav button { flex: 1; padding: 8px 4px; font-size: 12px; border-radius: 8px; }
+  main { margin: 18px auto 92px; padding: 0 14px; }
+  .card, .home-banner { padding: 20px 16px; }
   .row-actions { grid-template-columns: 1fr; }
   .history-item { flex-direction: column; }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @keyframes sms { 0%, 8% { opacity: 0; transform: translateY(24px); } 16%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
-  @keyframes stamp { 0%, 48% { opacity: 0; transform: scale(2.6) rotate(10deg); } 56%, 90% { opacity: 1; transform: scale(1) rotate(-13deg); } 100% { opacity: 0; } }
-  @keyframes bob { 50% { transform: rotate(-1.5deg) translateY(-10px); } }
-  @keyframes sweep { to { background-position: -200% 0; } }
-  .phone { animation: bob 5s ease-in-out infinite; }
-  .sms { animation: sms 7s infinite both; }
-  .sms:nth-child(2) { animation-delay: 0.8s; }
-  .stamp { animation: stamp 7s infinite both; }
-  #go:disabled {
-    background: linear-gradient(90deg, var(--indigo), var(--pink), var(--indigo));
-    background-size: 200% 100%;
-    animation: sweep 1s linear infinite;
-  }
 }
 </style>
 </head>
@@ -586,35 +567,39 @@ input[type=file]::file-selector-button {
 <section id="landing">
   <div class="landing-nav">
     <button type="button" class="brand-home-btn" id="landingIconHome" aria-label="Kavach AI Home">
-      <span class="logo-shield">🛡️</span> Kavach AI
+      <span class="logo-shield">K</span> Kavach AI
     </button>
     <div class="landing-actions">
-      <button type="button" class="alt" id="openLogin">Log in</button>
-      <button type="button" class="btn-pink" id="openSignup">Sign up</button>
+      <button type="button" class="ghost" id="openLogin">Log in</button>
+      <button type="button" id="openSignup">Sign up</button>
     </div>
   </div>
 
   <div class="hero">
     <div class="hero-inner">
       <div>
-        <div class="badge-pill">🛡️ AI Scam Shield</div>
+        <div class="badge-pill">Threat &amp; Phishing Verification</div>
         <h1>Kavach AI</h1>
         <h2>Stop. Check. Then pay.</h2>
-        <p>Spot fake KYC alerts, UPI traps, prize SMS, and risky screenshots in seconds — with clear voice explanations.</p>
+        <p>Analyze suspicious SMS alerts, UPI requests, phishing links, and payment screenshots with structured risk signals and voice summaries.</p>
         <div class="hero-cta">
-          <button type="button" class="btn-pink btn-lg" id="heroSignup">Create free account</button>
-          <button type="button" class="btn-gold btn-lg" id="heroLogin">Log in to scan</button>
+          <button type="button" class="btn-lg" id="heroSignup">Create account</button>
+          <button type="button" class="ghost btn-lg" id="heroLogin">Log in</button>
         </div>
         <div class="lang-tags">
           <span>English</span><span>ಕನ್ನಡ</span><span>हिन्दी</span><span>தமிழ்</span>
         </div>
       </div>
 
-      <div class="phone-wrap" aria-hidden="true">
-        <div class="phone">
-          <div class="sms">⚠️ Your account will be blocked today! Update KYC now.</div>
-          <div class="sms">🎉 You won ₹50,000. Pay ₹500 to claim your prize.</div>
-          <div class="stamp">SCAM</div>
+      <div class="console-card" aria-hidden="true">
+        <div class="console-top">
+          <span>SCAN TELEMETRY</span>
+          <span class="dot-live">● ENGINE READY</span>
+        </div>
+        <div class="sample-msg">"Account suspended. Verify KYC at http://sbi-kyc.example.com and share OTP."</div>
+        <div class="verdict-row">
+          <span>Credential harvest + urgency pattern</span>
+          <span class="verdict-tag">HIGH RISK</span>
         </div>
       </div>
     </div>
@@ -622,19 +607,19 @@ input[type=file]::file-selector-button {
 
   <div class="features-strip">
     <div class="feat-card">
-      <span class="icon">⚡</span>
-      <h3>Instant Risk Verdict</h3>
-      <p>Paste any SMS, WhatsApp forward, or URL and get red flags right away.</p>
+      <span class="kicker">01 / Text &amp; URLs</span>
+      <h3>Message Triage</h3>
+      <p>Detect impersonation, spoofed domains, and social-engineering pressure before acting.</p>
     </div>
     <div class="feat-card">
-      <span class="icon">🖼️</span>
-      <h3>Screenshot Scanner</h3>
-      <p>Upload PNG, JPG, or WebP screenshots of chats or payment prompts.</p>
+      <span class="kicker">02 / Vision</span>
+      <h3>Screenshot Analysis</h3>
+      <p>Upload PNG, JPG, or WebP captures of chats, QR prompts, or billing notices.</p>
     </div>
     <div class="feat-card">
-      <span class="icon">🔊</span>
-      <h3>Voice Alerts</h3>
-      <p>Listen to summaries in English, Kannada, Hindi, or Tamil.</p>
+      <span class="kicker">03 / Multilingual</span>
+      <h3>Audio Briefings</h3>
+      <p>Play spoken risk summaries in English, Kannada, Hindi, or Tamil.</p>
     </div>
   </div>
 </section>
@@ -644,16 +629,16 @@ input[type=file]::file-selector-button {
   <div class="box">
     <div class="box-top">
       <h2 id="authTitle">Log in</h2>
-      <button type="button" class="close-btn" id="closeAuth" aria-label="Close">✕</button>
+      <button type="button" class="secondary" id="closeAuth" aria-label="Close">Close</button>
     </div>
-    <p class="sub" id="authSub">Sign in to check messages and keep your scan history.</p>
+    <p class="sub" id="authSub">Sign in to run checks and store your local scan history.</p>
     <label for="user">Username</label>
-    <input id="user" placeholder="e.g. aarav" autocomplete="username" autocapitalize="none" autocorrect="off">
+    <input id="user" placeholder="e.g. analyst_01" autocomplete="username" autocapitalize="none" autocorrect="off">
     <label for="pass">Password</label>
-    <input id="pass" type="password" placeholder="At least 6 characters" autocomplete="current-password">
+    <input id="pass" type="password" placeholder="Minimum 6 characters" autocomplete="current-password">
     <div class="msg" id="authMsg" role="alert"></div>
     <button id="authBtn">Log in</button>
-    <button type="button" class="alt full-btn" id="swap">New here? Sign up</button>
+    <button type="button" class="secondary full-btn" id="swap">Need an account? Sign up</button>
   </div>
 </div>
 
@@ -661,14 +646,14 @@ input[type=file]::file-selector-button {
 <div id="app" hidden>
   <header class="app-header">
     <button type="button" class="brand-home-btn" id="appIconHome" title="Return to Home">
-      <span class="logo-shield">🛡️</span> Kavach AI
+      <span class="logo-shield">K</span> Kavach AI
     </button>
     <nav aria-label="Main navigation">
-      <button data-v="home" class="on"><span>🏠</span> Home</button>
-      <button data-v="scan"><span>🔍</span> Scan</button>
-      <button data-v="history"><span>🕘</span> History</button>
-      <button data-v="tips"><span>💡</span> Tips</button>
-      <button data-v="profile"><span>👤</span> Profile</button>
+      <button data-v="home" class="on">Home</button>
+      <button data-v="scan">Scan</button>
+      <button data-v="history">History</button>
+      <button data-v="tips">Advisories</button>
+      <button data-v="profile">Profile</button>
     </nav>
   </header>
 
@@ -677,27 +662,27 @@ input[type=file]::file-selector-button {
     <section id="home">
       <div class="home-banner">
         <div>
-          <h1>Welcome back, <span id="homeUser">friend</span></h1>
-          <p>Tap the Kavach AI shield icon anytime to return here. Ready to verify a suspicious message or payment screenshot?</p>
+          <h1>Session active: <span id="homeUser">user</span></h1>
+          <p>Select the Kavach AI mark in the header anytime to return to this overview.</p>
         </div>
-        <button type="button" class="btn-gold btn-lg" id="homeStartScan">Start a scan →</button>
+        <button type="button" class="btn-lg" id="homeStartScan">Launch scanner</button>
       </div>
 
       <div class="quick-grid">
         <button type="button" class="quick-tile" data-jump="scan">
-          <span class="icon">🔍</span>
-          <h3>Scan Message</h3>
-          <p>Check SMS, links, or screenshots for scams.</p>
+          <span class="kicker">Analyzer</span>
+          <h3>Scan Message or Image</h3>
+          <p>Inspect SMS text, URLs, or screenshots for fraud indicators.</p>
         </button>
         <button type="button" class="quick-tile" data-jump="history">
-          <span class="icon">🕘</span>
-          <h3>Scan History</h3>
-          <p>Review your recent verdicts and timestamps.</p>
+          <span class="kicker">Audit Log</span>
+          <h3>Recent Checks</h3>
+          <p>Review timestamps and verdicts from your last 20 scans.</p>
         </button>
         <button type="button" class="quick-tile" data-jump="tips">
-          <span class="icon">💡</span>
-          <h3>Safety Tips</h3>
-          <p>Quick UPI, OTP, and cybercrime helpline rules.</p>
+          <span class="kicker">Controls</span>
+          <h3>Security Advisories</h3>
+          <p>UPI, OTP, domain-verification, and reporting protocols.</p>
         </button>
       </div>
     </section>
@@ -706,20 +691,20 @@ input[type=file]::file-selector-button {
     <section id="scan" hidden>
       <div class="scan-grid">
         <div class="card">
-          <h2>Check a message or screenshot</h2>
-          <p class="card-sub">Paste text, a link, or upload a screenshot — we'll flag red flags in seconds.</p>
+          <h2>Verify message or screenshot</h2>
+          <p class="card-sub">Submit raw text, a URL, or an image capture for risk classification.</p>
 
-          <div class="chips-label">Try a quick sample:</div>
+          <div class="chips-label">Sample payloads</div>
           <div class="chips" id="chips"></div>
 
-          <label for="text">Message or link</label>
-          <textarea id="text" rows="4" placeholder="Paste the SMS, WhatsApp forward or link here..."></textarea>
+          <label for="text">Message or URL</label>
+          <textarea id="text" rows="4" placeholder="Paste SMS, WhatsApp forward, or link..."></textarea>
 
-          <label for="file">Or upload a screenshot (PNG, JPG, WebP)</label>
+          <label for="file">Screenshot upload (PNG, JPG, WebP)</label>
           <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
           <img id="preview" alt="Selected screenshot" hidden>
 
-          <label for="lang">Explanation language</label>
+          <label for="lang">Summary language</label>
           <select id="lang">
             <option>English</option>
             <option value="Kannada">ಕನ್ನಡ (Kannada)</option>
@@ -729,24 +714,23 @@ input[type=file]::file-selector-button {
 
           <div class="row-actions">
             <button id="go">Verify now</button>
-            <button type="button" class="alt" id="clear">Clear</button>
+            <button type="button" class="secondary" id="clear">Clear</button>
           </div>
           <div class="msg" id="scanMsg" role="alert"></div>
         </div>
 
         <div>
-          <div class="card result-placeholder" id="placeholder">
-            <div class="big-icon">🛡️</div>
-            <h3>Ready to scan</h3>
-            <p>Your risk verdict, red flags, and voice alert will appear right here.</p>
+          <div class="result-placeholder" id="placeholder">
+            <h3>Awaiting input</h3>
+            <p>Risk level, detected indicators, and audio briefing will display here.</p>
           </div>
 
-          <div class="card result" id="result" hidden>
-            <span class="result-badge">Verdict</span>
+          <div class="result" id="result" hidden>
+            <span class="result-badge">Risk Assessment</span>
             <h2 id="level"></h2>
             <ul id="reasons"></ul>
             <p id="summary"></p>
-            <button id="speak">🔊 Listen to alert</button>
+            <button id="speak">Play audio briefing</button>
           </div>
         </div>
       </div>
@@ -754,8 +738,8 @@ input[type=file]::file-selector-button {
 
     <!-- HISTORY -->
     <section id="history" class="card" hidden>
-      <h2>Your recent checks</h2>
-      <p class="card-sub">Stored privately in your browser (last 20 scans).</p>
+      <h2>Scan history</h2>
+      <p class="card-sub">Stored locally in this browser (up to 20 entries).</p>
       <div id="list"></div>
       <div style="margin-top:16px">
         <button type="button" class="danger" id="wipe">Clear history</button>
@@ -764,28 +748,28 @@ input[type=file]::file-selector-button {
 
     <!-- TIPS -->
     <section id="tips" class="card" hidden>
-      <h2>Stay one step ahead</h2>
-      <p class="card-sub">Simple rules that stop 99% of online scams.</p>
+      <h2>Security advisories</h2>
+      <p class="card-sub">Baseline controls against payment and credential scams.</p>
       <div class="tips-grid">
         <div class="tip-box">
-          <span class="icon">🔐</span>
-          <h4>Protect OTP & PIN</h4>
-          <p>Never share an OTP or UPI PIN with anyone — banks will never ask for them.</p>
+          <span class="kicker">Authentication</span>
+          <h4>Protect OTP &amp; UPI PIN</h4>
+          <p>Never share OTPs or PINs; legitimate institutions do not request them over chat or calls.</p>
         </div>
         <div class="tip-box">
-          <span class="icon">💸</span>
-          <h4>Receiving is free</h4>
-          <p>You never need to enter a UPI PIN or scan a QR code just to receive money.</p>
+          <span class="kicker">Payments</span>
+          <h4>Inbound funds need no PIN</h4>
+          <p>Entering a UPI PIN or approving a collect request authorizes an outgoing debit.</p>
         </div>
         <div class="tip-box">
-          <span class="icon">🏦</span>
-          <h4>Skip shady links</h4>
-          <p>Always open your bank's official app directly instead of tapping SMS links.</p>
+          <span class="kicker">Domains</span>
+          <h4>Avoid embedded links</h4>
+          <p>Navigate directly to official banking apps or bookmarked domains.</p>
         </div>
         <div class="tip-box">
-          <span class="icon">🚨</span>
+          <span class="kicker">Incident Response</span>
           <h4>Report immediately</h4>
-          <p>Suspect fraud? Report at <strong>cybercrime.gov.in</strong> or dial <strong>1930</strong>.</p>
+          <p>Log cyber fraud at <strong>cybercrime.gov.in</strong> or call helpline <strong>1930</strong>.</p>
         </div>
       </div>
     </section>
@@ -794,7 +778,7 @@ input[type=file]::file-selector-button {
     <section id="profile" class="card profile-card" hidden>
       <div class="avatar" id="avatar">U</div>
       <h2 id="who">Profile</h2>
-      <p class="card-sub">This demo account and its scan history are saved locally in your browser.</p>
+      <p class="card-sub">Local browser credentials and scan logs only. No cloud session state.</p>
       <button type="button" class="danger" id="out">Log out</button>
     </section>
   </main>
@@ -822,9 +806,9 @@ function setAuthMode(isSignup) {
   signup = isSignup;
   $('authTitle').textContent = $('authBtn').textContent = signup ? 'Sign up' : 'Log in';
   $('authSub').textContent = signup
-    ? 'Create a local account to save your scam scan history.'
-    : 'Sign in to check messages and keep your scan history.';
-  $('swap').textContent = signup ? 'Have an account? Log in' : 'New here? Sign up';
+    ? 'Create a local account to save your scan history.'
+    : 'Sign in to run checks and store your local scan history.';
+  $('swap').textContent = signup ? 'Already have an account? Log in' : 'Need an account? Sign up';
   $('pass').autocomplete = signup ? 'new-password' : 'current-password';
   $('authMsg').textContent = '';
 }
@@ -904,7 +888,7 @@ document.querySelectorAll('[data-jump]').forEach(b => b.onclick = () => show(b.d
 function drawHistory() {
   const items = load('history:' + me, []);
   if (!items.length) {
-    $('list').innerHTML = '<p style="color:#5c4b6e">No checks yet. Run your first scan from the Scan tab!</p>';
+    $('list').innerHTML = '<p style="color:var(--muted)">No checks recorded yet.</p>';
     return;
   }
   $('list').replaceChildren(...items.map(i => {
@@ -925,10 +909,10 @@ function drawHistory() {
 $('wipe').onclick = () => { save('history:' + me, []); drawHistory(); };
 
 Object.entries({
-  '⚡ Electricity scam': 'Your electricity will face disconnection tonight. Pay now at http://bill-pay.example.com',
-  '🏦 KYC scam': 'Your account blocked. Update KYC at http://sbi-kyc.example.com and share OTP.',
-  '🎁 Prize scam': 'You won a lottery! Claim prize by sending Rs 500.',
-  '✅ Official link': 'https://www.onlinesbi.sbi'
+  'Utility disconnect': 'Your electricity will face disconnection tonight. Pay now at http://bill-pay.example.com',
+  'KYC phishing': 'Your account blocked. Update KYC at http://sbi-kyc.example.com and share OTP.',
+  'Advance-fee lure': 'You won a lottery! Claim prize by sending Rs 500.',
+  'Official domain': 'https://www.onlinesbi.sbi'
 }).forEach(([name, sample]) => {
   const b = document.createElement('button');
   b.textContent = name;
@@ -958,7 +942,7 @@ $('go').onclick = async () => {
   const f = $('file').files[0], text = $('text').value.trim(), language = $('lang').value;
   $('result').hidden = true; $('placeholder').hidden = false; $('scanMsg').textContent = '';
   if (!f && !text) return $('scanMsg').textContent = 'Paste a message or choose a screenshot first.';
-  $('go').disabled = true; $('go').textContent = 'Checking...';
+  $('go').disabled = true; $('go').textContent = 'Analyzing...';
   try {
     let res;
     if (f) {
